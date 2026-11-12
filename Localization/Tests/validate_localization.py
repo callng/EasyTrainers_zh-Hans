@@ -50,19 +50,14 @@ assert lang.Format('Removed %d spawned vehicles',7)=='Removed 7 spawned vehicles
 assert lang.Load('zh-cn');assert lang.GetCurrentName()=='简体中文'
 print('Chinese -> English -> Chinese switching and invalid-code handling pass.')
 # Typewriter tests run on actual LuaJIT byte strings; check every emitted prefix.
-a=lua.execute((b/'UI/Widgets/Animation/Animation.lua').read_text())
+a=lua.execute((b/'Core/Animation.lua').read_text())
 for before,after in [('中文一','中文二'),('你','好'),('中','串'),('abc中文','abc中英'),('🙂甲','🙂乙'),('','你好'),('完成','完')]:
- writer=a.CreateTypewriter();a.SetText(writer,before);a.UpdateTypewriter(writer,100,52);a.SetText(writer,after)
+ writer=a.NewTypewriter();a.TypewriterSet(writer,before);a.TypewriterUpdate(writer,100,52);a.TypewriterSet(writer,after)
  assert after.startswith(writer.Displayed),(before,after,writer.Displayed)
  for _ in range(20):
-  a.UpdateTypewriter(writer,.02,52);assert after.startswith(writer.Displayed)
+  a.TypewriterUpdate(writer,.02,52);assert after.startswith(writer.Displayed)
  assert writer.Displayed==after
 print('UTF8 typewriter switching: all prefixes valid.')
-lua.execute('package.loaded["Core/Input"]={ConsumeTypedText=function() return nativeText end, IsKeyDown=function() return false end, EndTextCapture=function() end, BeginTextCapture=function() end}')
-typing=lua.execute((b/'Core/Typing.lua').read_text())
-for t in ['中'*100,'a'*255+'中','🙂'*70,'a'*254+'🙂','a'*256+'乙']:
- lua.globals().nativeText=t;out,_,_=typing.Update('');assert len(out.encode('utf-8'))<=256 and t.startswith(out)
-print('UTF8 text entry byte limit: pass.')
 # Require resolution supports both module.lua and module/init.lua.
 missing={}
 for p in b.rglob('*.lua'):
@@ -106,10 +101,34 @@ new_cases = {
 for source, expected in new_cases.items(): assert lang.Text(source) == expected, (source, lang.Text(source))
 assert lang.Format("Hotkey: %s. Press %s to rebind.", "Ctrl + H", "F9") == "快捷键：Ctrl + H。按 F9 重新绑定。"
 assert lang.Format("%.1f km across", 2.5) == "横向范围 2.5 千米"
-assert lang.Get("weaponsmenu.noreload.label") == "无限弹匣"
-assert lang.Tip("playerdev.quick.unlockperks.done", table({"count": 42})) == "已获得 42 级专长"
+unit_cases = [("%ds", 5, "5 秒"), ("%d/s", 25, "25/秒"),
+              ("%.1f/s", 25.5, "25.5 次/秒"), ("%dx", 5, "5 倍"),
+              ("%d items", 42, "42 件物品")]
+for source, value, expected in unit_cases:
+    assert lang.Format(source, value) == expected, (source, lang.Format(source, value))
+assert lang.Get("weapons.items.info.stats") == zh["weapons"]["items"]["info"]["stats"]
+assert lang.Tip("facts.all.results", table({"count": 42})) == zh["facts"]["all"]["results"].replace("{count}", "42")
 lang.Load("en")
 for source in new_cases: assert lang.Text(source) == source
+for source, value, _ in unit_cases:
+    assert lang.Format(source, value) == source % value
 lang.Load("zh-cn")
 print("Current upstream language keys:", len(english), "all present with matching placeholders.")
-print("Version 2.3 dynamic notifications, map scale and English round-trip: pass.")
+print("Version 2.4.1 dynamic notifications, map scale and English round-trip: pass.")
+
+# Check complete literal lookups and constant-prefix lookups in production code.
+# Concatenated variable keys are covered by the feature-specific runtime tests.
+for path in b.rglob("*.lua"):
+    source = path.read_text(encoding="utf-8-sig")
+    lookups = re.findall(r'''\b(?:L|tip)\(\s*["']([^"']+)["']\s*[,)]''', source)
+    prefix = re.search(r'''local KEY\s*=\s*["']([^"']+)["']''', source)
+    if prefix:
+        lookups += [prefix[1] + suffix for suffix in re.findall(
+            r'''\b(?:L|tip)\(\s*KEY\s*\.\.\s*["']([^"']+)["']\s*[,)]''', source)]
+    for key in lookups:
+        assert lang.Has(key) or key in zh["_text"], ("Unresolved display key", path.relative_to(b), key)
+assert lang.Get("Special Weapons") == "特殊武器能力"
+lang.Load("en")
+assert lang.Get("Special Weapons") == "Special Weapons"
+lang.Load("zh-cn")
+print("Literal display lookups and special-weapons heading: Chinese/English pass.")

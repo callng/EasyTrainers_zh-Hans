@@ -8,6 +8,8 @@ local Language = {
 local s_CurrentCode = "en"
 local s_Translations = {}
 local s_Fallback = {}
+local s_Cache = {}
+local s_Listeners = {}
 local s_TextPatterns = {}
 local s_TextLower = {}
 
@@ -85,6 +87,7 @@ function Language.Load(code)
     s_CurrentCode = requested
     s_Translations = data
     s_Fallback = fallback
+    s_Cache = {}
     s_TextPatterns = {}
     s_TextLower = {}
     for key, value in pairs(data._text or {}) do s_TextLower[key:lower()] = value end
@@ -92,8 +95,13 @@ function Language.Load(code)
         local pattern, keys = CompileTextPattern(entry.source)
         s_TextPatterns[#s_TextPatterns + 1] = { Pattern = pattern, Keys = keys, Target = entry.target }
     end
+    for _, reset in ipairs(s_Listeners) do reset() end
     Logger.Log("Language: loaded '" .. requested .. "'")
     return true
+end
+
+function Language.OnChange(reset)
+    s_Listeners[#s_Listeners + 1] = reset
 end
 
 function Language.GetAvailable(folder)
@@ -160,7 +168,13 @@ end
 
 function Language.Get(key)
     if type(key) ~= "string" then return tostring(key or "") end
-    return Lookup(s_Translations, key) or Lookup(s_Fallback, key) or Language.Text(key)
+
+    local text = s_Cache[key]
+    if text then return text end
+
+    text = Lookup(s_Translations, key) or Lookup(s_Fallback, key) or Language.Text(key)
+    s_Cache[key] = text
+    return text
 end
 
 function Language.GetCurrentCode()
@@ -200,11 +214,11 @@ local function FallbackKeyName(code)
 end
 
 function Language.GetInputKey(code)
-    return LookupSection("inputkeys", code) or FallbackKeyName(code) or tostring(code)
+    return LookupSection("inputkeys", code) or Language.Text(FallbackKeyName(code) or tostring(code))
 end
 
 function Language.GetInputButton(code)
-    return LookupSection("inputbuttons", code) or "Btn" .. tostring(code)
+    return LookupSection("inputbuttons", code) or Language.Format("Button %s", tostring(code))
 end
 
 L = Language.Get
