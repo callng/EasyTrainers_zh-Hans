@@ -14,7 +14,9 @@ def table(o):
  return o
 en=json.loads((b/'lang/en.json').read_text(encoding='utf-8-sig'));zh=json.loads((b/'lang/zh-cn.json').read_text(encoding='utf-8'))
 lua.globals().docs=table({'lang/en.json':en,'lang/zh-cn.json':zh})
-lua.execute('package.loaded["Core/Logger"]={Log=function() end}; package.loaded["Core/JsonHelper"]={Read=function(p) return docs[p] end}; dir=function() return {"en.json","zh-cn.json"} end')
+lua.execute('spdlog={info=function() end,error=function() end}; print=function() end')
+lua.globals().package.loaded["Core/Logger"] = lua.execute((b/'Core/Logger.lua').read_text(encoding='utf-8'))
+lua.execute('package.loaded["Core/JsonHelper"]={Read=function(p) return docs[p] end}; dir=function() return {"en.json","zh-cn.json"} end')
 lang=lua.execute((b/'Core/Language.lua').read_text());lua.globals().Language=lang
 assert lang.Load('zh-cn')
 for k,v in zh['_text'].items():assert lang.Text(k)==v,(k,v,lang.Text(k))

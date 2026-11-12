@@ -224,4 +224,7 @@ end
 L = Language.Get
 tip = Language.Tip
 
+-- CET keeps its module cache private; connect logging without a cyclic require.
+Logger.SetTranslator(Language.Text)
+
 return Language

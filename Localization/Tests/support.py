@@ -23,7 +23,8 @@ def fixture():
     lua.globals().ReadJson = read
     lua.globals().package.path = ROOT.as_posix() + "/?.lua;" + ROOT.as_posix() + "/?/init.lua"
     lua.execute('''
-        package.loaded["Core/Logger"] = {Log=function() end, Error=function() end}
+        spdlog={info=function() end, error=function() end}
+        print=function() end
         package.loaded["Core/JsonHelper"] = {Read=ReadJson, ReadOptional=ReadJson}
         dir=function() return {"en.json", "zh-cn.json"} end
         function FindHelper(root, name, seen)

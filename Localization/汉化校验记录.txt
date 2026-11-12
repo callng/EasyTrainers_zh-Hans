@@ -36,3 +36,13 @@ Lua 测试使用 Python 3.13、lupa 的 LuaJIT 2.1，模拟游戏 API，不调�
 显示翻译不改动数据库 ID、坐标、游戏事实名称、来源脚本、资源路径、回调参数或存档数据。作者姓名、品牌、型号、尺寸、变体后缀及用户输入保留原始数据。
 
 未进行游戏内实测。以上结果不代表中文输入法、全部分辨率、原生插件版本或其他模组组合已通过运行验证。
+
+菜单初始化修复（2026-11-12）：
+现场 EasyTrainer.log 的 22:37:07 日志确认 Core/Logger.lua:6 访问 package 失败，调用链为 Display → Logger.Log → Language.Load → init.lua 的 onInit。CET 沙箱不提供 package 全局，初始化在原生输入和菜单渲染初始化之前中断。
+修复：Logger 接收显式翻译回调，Language 在定义完成后注册 Language.Text；移除对 package.loaded 的依赖，保留中文日志及英语回切，不增加循环 require。
+此前测试中的标准 Lua 模块缓存和 Logger 替身漏测了这项沙箱限制；现有语言和 UI 测试改为使用实际 Logger。
+通过：新增 validate_cet_startup.py，在 package=nil、私有模块缓存下执行实际启动、JSON、日志、语言、输入和菜单状态模块；验证默认中文、已有语言、英语回退、原生输入诊断、中文/英文错误日志、渲染初始化与绘制回调、F4 按下/保持/释放、手柄开关及 CET 悬浮层后备路径。
+通过：新增测试对修复前代码重现同一 package=nil 错误；修复后的代码通过。
+通过：重新运行 validate_localization.py、validate_ui.py、validate_world_editor.py、validate_repository.py；350 个 Lua 文件语法、语言键和显示映射、中英切换、世界编辑器数据及固定上游资源检查均通过。
+本次没有修改语言数据和字体工具；没有重复运行字体安装测试。
+修复后的游戏内菜单显示仍需用户重启游戏确认，模拟验证不代表实际游戏运行结果。

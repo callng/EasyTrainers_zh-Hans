@@ -6,6 +6,7 @@
 python -m pip install -r Localization/Tests/requirements.txt
 python -X utf8 Localization/Tests/validate_localization.py
 python -X utf8 Localization/Tests/validate_ui.py
+python -X utf8 Localization/Tests/validate_cet_startup.py
 python -X utf8 Localization/Tests/validate_world_editor.py
 python -X utf8 Localization/Tests/validate_font.py
 python -X utf8 Localization/Tests/validate_repository.py
@@ -14,6 +15,8 @@ python -X utf8 Localization/Tests/validate_repository.py
 `validate_localization.py`：使用 LuaJIT 2.1 编译所有 Lua 文件，并模拟语言切换、动态通知、UTF-8 文本处理和界面组件，检查当前上游语言键、占位符和模块路径。
 
 `validate_ui.py` 使用实际绘制、富文本、输入、搜索、绑定、通知和信息面板模块，检查中文长段落、文字缩放、输入字数、粘贴、原始自定义文本及语言切换后的缓存。固定游戏时间、列表、坐标、预设和搜索内容，检查时钟、物品与武器品质筛选和标题、武器槽位、调校摘要、载具筛选、传送详情与距离、物件搜索的中英切换；实际执行 `init.lua` 验证首次安装语言、已有语言选择、英语回退及初始化顺序。
+
+`validate_cet_startup.py` 模拟 CET 私有模块缓存，将全局 `package` 移除；使用实际 Logger、Language、JsonHelper、Dependencies、Input、State 和启动入口，检查翻译注册前的日志、首次安装与已有语言选择、英语回退、原生输入诊断及错误日志的中英切换。模拟按键与绘制边界，验证初始化到达渲染模块、F4 按下/保持/释放、手柄开关、原生输入缺失时的 CET 悬浮层后备路径，以及更新和退出回调。测试不调用游戏或原生插件，其他 Lua 测试也使用实际 Logger。
 
 `validate_world_editor.py` 使用实际世界编辑器 Lua 模块测试动态通知、键鼠与手柄提示、中英切换、HUD 翻译后的测量与截断、9,782 条物件原始记录，2,212 条传送地点、39 种地图后备名称、13,355 条游戏事实及 475 个分组名称，以及中文/英文搜索和切换语言后的索引刷新。测试模拟游戏 API，不调用原生插件。
 

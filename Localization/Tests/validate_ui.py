@@ -161,7 +161,7 @@ content = find(welcome.Draw, "Content")
 for code in ("zh-cn", "en", "zh-cn"):
     lang.Load(code)
     assert content().Title == lang.Get("welcome.title")
-logger = lua.execute((ROOT / "Core/Logger.lua").read_text(encoding="utf-8"))
+logger = load("Core/Logger")
 lua.execute('logs={}; spdlog={info=function(t) logs[#logs+1]=t end,error=function(t) logs[#logs+1]=t end};print=function() end')
 logger.Error("EasyInputHandler couldn't be created: missing DLL")
 assert "错误：无法创建 EasyInputHandler" in lua.globals().logs[1]

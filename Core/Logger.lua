@@ -1,10 +1,14 @@
 local Logger = {}
 
 local PREFIX = "[EasyTrainer] "
+local s_Translator = nil
+
+function Logger.SetTranslator(translate)
+    s_Translator = translate
+end
 
 local function Display(message)
-    local language = package.loaded["Core/Language"]
-    if type(language) == "table" then message = language.Text(message) end
+    if s_Translator then message = s_Translator(message) end
     return tostring(message)
 end
 
