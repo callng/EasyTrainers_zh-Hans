@@ -1,5 +1,5 @@
 {
-  "commit": "fe378b3bff2064e15efef75c50641fa5ae35df8c",
+  "commit": "de52e80e96bd366ccae3826f294553adc7492c17",
   "files": {
     "Assets/Icons/ItemIcons.lua": "ea38cc059aee1378a74b6ed816958d622a01e36c5e9ee0d7816d78f5537ff1d0",
     "Assets/Icons/ItemIcons0.png": "f8229dfe5d644f39cb51ec3d1a0dcbc6795217a6ac1ed5ef82c85e42087b94a4",
@@ -28,7 +28,7 @@
     "Data/Locations.json": "1a83fe90e6993e8f4d5ade5b1c68c5c3f9b5db2db97794a4e7ef022a474d4700",
     "Data/MapPins.json": "1aea00df0691363873a5c783ee3be36de836ac2318b3feb849ff083f5225cf77",
     "Data/PropCatalog.lua": "a6211b9d57007f80019824137cade9707b5f37f342b715b7959e4fe3f0ad9a08",
-    "lang/en.json": "b637c3e69fdcc15985fd92177bf8b614d05ace4b09ff5915a377d217e4b7dd83"
+    "lang/en.json": "d75360d0c88fdc5ca5e37296f749bb8a0184d3f2664d5530729da7bfc3002eb2"
   },
   "duplicate_keys": {
     "lang/en.json": {

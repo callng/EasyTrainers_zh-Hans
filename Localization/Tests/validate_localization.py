@@ -134,3 +134,21 @@ lang.Load("en")
 assert lang.Get("Special Weapons") == "Special Weapons"
 lang.Load("zh-cn")
 print("Literal display lookups and special-weapons heading: Chinese/English pass.")
+
+# Upstream de52e80 adds a keep-after-load toggle and diagnostic messages.
+upstream_cases = {
+    "Session ended (player detached)": "游戏会话：已结束（玩家实体已分离）",
+    "Session ended (loading a save)": "游戏会话：已结束（正在读取存档）",
+    "Facts: set censorship_nudity back to 0": "游戏事实：已将 censorship_nudity 恢复为 0",
+    "Facts: set censorship_suggestive back to 1": "游戏事实：已将 censorship_suggestive 恢复为 1",
+    "Couldn't write Config/Settings.json, saving to Settings.json instead": "写入 Config/Settings.json 失败，改为保存到 Settings.json",
+    "Couldn't write Config/Options.json, saving to Options.json instead": "写入 Config/Options.json 失败，改为保存到 Options.json",
+}
+for code in ("zh-cn", "en", "zh-cn"):
+    assert lang.Load(code)
+    for source, expected in upstream_cases.items():
+        assert lang.Text(source) == (source if code == "en" else expected), source
+    for key in ("facts.keep.label", "facts.keep.tip"):
+        expected = english[key] if code == "en" else chinese[key]
+        assert lang.Get(key) == expected, key
+print("Upstream de52e80 keep-after-load labels, session/config/fact logs and English round-trip: pass.")

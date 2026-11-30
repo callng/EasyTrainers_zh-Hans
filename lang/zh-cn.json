@@ -2265,6 +2265,10 @@
   },
   "facts": {
     "title": "游戏事实",
+    "keep": {
+      "label": "读档后保持",
+      "tip": "每次读取存档后，重新应用这些设置。"
+    },
     "categories": {
       "romance": {
         "label": "恋爱关系",
@@ -21095,6 +21099,8 @@
     "new player": "新玩家",
     "loaded": "已加载",
     "ended": "已结束",
+    "ended (player detached)": "已结束（玩家实体已分离）",
+    "ended (loading a save)": "已结束（正在读取存档）",
     "Development action": "角色成长操作",
     "Development catalog": "角色成长目录",
     "Skill rewards": "技能奖励",
@@ -21425,6 +21431,10 @@
       "target": "游戏会话：{1}"
     },
     {
+      "source": "Facts: set {1} back to {2}",
+      "target": "游戏事实：已将 {1} 恢复为 {2}"
+    },
+    {
       "source": "Error: {1}",
       "target": "错误：{1}"
     },
@@ -21507,6 +21517,10 @@
     {
       "source": "Couldn't save {1}",
       "target": "无法保存 {1}"
+    },
+    {
+      "source": "Couldn't write {1}, saving to {2} instead",
+      "target": "写入 {1} 失败，改为保存到 {2}"
     },
     {
       "source": "Couldn't read {1}, so changes this session won't be saved",

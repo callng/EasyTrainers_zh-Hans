@@ -79,6 +79,31 @@ for code in ("zh-cn", "en", "zh-cn"):
     assert len(matches(query, gamefacts.All, gamefacts.Version)) == (0 if code == "en" else len(results))
 print(f"All 13,355 fact identifiers, values and sources preserved; {len(groups)} group names, bilingual search and info caches pass.")
 
+# Draw the new censorship toggle through the real menu and Ref setter.
+lua.execute('''
+    local widgets = require("Widgets/Widgets")
+    widgets.Toggle = function(label, ref) factToggles[#factToggles+1] = {Label=label, Ref=ref} end
+    widgets.Tip = function(text) factTips[#factTips+1] = text end
+    widgets.Info = function() end
+''')
+menus = find(view.Menu, "s_Menus")
+facts.Values["censorship_nudity"] = 0
+facts.Values["censorship_suggestive"] = 1
+for code in ("zh-cn", "en", "zh-cn"):
+    lang.Load(code)
+    lua.execute("factToggles, factTips = {}, {}")
+    menus.censorship.Draw()
+    toggle = lua.globals().factToggles[1]
+    assert toggle.Label == lang.Get("facts.keep.label")
+    assert lua.globals().factTips[1] == lang.Get("facts.keep.tip")
+    toggle.Ref.Value = True
+    assert facts.KeepCensorship
+    assert facts.Kept["censorship_nudity"] == 0
+    assert facts.Kept["censorship_suggestive"] == 1
+    toggle.Ref.Value = False
+    assert not facts.KeepCensorship and len(list(facts.Kept.items())) == 0
+print("Actual censorship menu toggle, help and stored fact IDs/values: Chinese/English pass.")
+
 # Check all location fields and every fallback variant from upstream map filters.
 locations = json.loads((ROOT / "Data/Locations.json").read_text(encoding="utf-8-sig"))
 location_count = 0
