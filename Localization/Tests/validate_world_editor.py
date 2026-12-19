@@ -35,6 +35,7 @@ print("All 9,782 prop records, names, groups and resource paths preserved; bilin
 
 # Load the real new fact reader against the actual JSON files, without game calls.
 lua.execute('''
+    local Language = require("Core/Language")
     notifications={}
     local function note(t) notifications[#notifications+1]=Language.Text(t) end
     package.loaded["Utils/Notify"]={Info=note,Success=note,Warning=note,Error=note}

@@ -45,7 +45,7 @@ def fixture():
         end
     ''')
     language = lua.eval('require("Core/Language")')
-    lua.globals().Language = language
+    assert lua.globals().Language is None
     assert language.Load("zh-cn")
 
     def load(module):

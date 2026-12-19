@@ -1,5 +1,6 @@
 local ButtonIcons = require("Core/ButtonIcons")
 
+local Language = require("Core/Language")
 local Draw = require("Core/Draw")
 local Input = require("Core/Input")
 local State = require("Core/State")

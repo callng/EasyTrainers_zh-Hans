@@ -72,3 +72,11 @@ Lua 测试使用 Python 3.13、lupa 的 LuaJIT 2.1，模拟游戏 API，不调�
 同步内容：ESP、HUD、覆盖层、视觉效果、手电筒、首次装备、载具飞行、汽车控制、武器与物品管理、调试报告及 2.5.0 的全部 Lua 和 Config 数据迁移。
 语言文件：4,917 个上游语言键全部覆盖，新增键采用赛博朋克 2077 官方术语和夜之城语境复核，保留占位符、快捷键、技术缩写和内部 ID。
 资源清单：校验基线更新为 2.5.0，资源路径按 Config/GameFacts、Config/Locations.json、Config/MapPins.json 和 Data/PropCatalog.lua 记录。
+
+CET 渲染加载链修复（2026-12-19）
+现场日志确认 ControlsHud.lua 调用 Language.OnChange 时缺少 Core/Language 导入，随后 BindPopup 模块加载失败，Render.lua 第 148 行访问空值。
+修复 ControlsHud 的局部模块依赖。移除测试夹具注入的全局 Language，启动测试直接加载实际 Render、ControlsHud 和 BindPopup。
+通过旧代码负向复现，启动测试能捕获相同的 ControlsHud.lua:189 全局 Language 空值错误。
+通过修复后的真实菜单与操作提示栏绘制、F3 弹窗及倒计时后取消、F4 和手柄开关、CET 悬浮层后备路径、语言选择及退出回调检查。渲染使用原生绘图夹具和固定 60 Hz 计时，游戏功能初始化和配置持久化使用夹具。
+通过语言、UI、CET 启动、世界编辑器和仓库五项回归，508 个 Lua 文件编译及全部 4,917 个语言键检查通过。
+字体字形与哈希检查通过，字体安装集成测试因实际游戏进程正在运行触发退出保护而中止。本轮未完成游戏内重载后的验收。

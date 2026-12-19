@@ -283,6 +283,7 @@ for saved, expected in [(None, "zh-cn"), ({"Language": {"Code": "en"}}, "en"),
     boot_lang.Load("en")
     boot_lua.globals().SavedSettings = boot_table(saved)
     boot_lua.execute('''
+        local Language = require("Core/Language")
         events={}
         registerForEvent=function(name,callback) events[name]=callback end
         package.loaded["Core/JsonHelper"].ReadOptional=function(path)

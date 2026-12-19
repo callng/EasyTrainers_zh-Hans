@@ -37,9 +37,17 @@ def boot(saved, native=True):
             return modules[name]
         end
         package = nil
-        events, logs, console, pressedKeys = {}, {}, {}, {}
+        events, logs, console, pressedKeys, windows, rendered = {}, {}, {}, {}, {}, {}
         gamepadButtons = 0
-        registerForEvent = function(name, callback) events[name] = callback end
+        local frameClock = 0
+        os.clock = function() return frameClock end
+        registerForEvent = function(name, callback)
+            if name == "onDraw" then
+                events[name] = function() frameClock=frameClock+1/60; callback() end
+            else
+                events[name] = callback
+            end
+        end
         spdlog = {
             info = function(text) logs[#logs+1] = {Level="info",Text=text} end,
             error = function(text) logs[#logs+1] = {Level="error",Text=text} end
@@ -54,7 +62,21 @@ def boot(saved, native=True):
                     close=function() return true end}
         end
         GetDisplayResolution = function() return 1920,1080 end
-        ImGui = {IsMouseDown=function() return false end, GetMousePos=function() return 0,0 end}
+        ImGuiWindowFlags = {NoDecoration=0,NoInputs=0,NoMove=0,NoResize=0,NoSavedSettings=0,
+            NoScrollbar=0,NoScrollWithMouse=0,NoFocusOnAppearing=0,NoBringToFrontOnFocus=0}
+        ImGuiCond = {Always=0}
+        ImGuiCol = {WindowBg=0}
+        ImGuiStyleVar = {WindowBorderSize=0}
+        local function noop() end
+        ImGui = setmetatable({
+            IsMouseDown=function() return false end,
+            GetMousePos=function() return 0,0 end,
+            GetFontSize=function() return 16 end,
+            CalcTextSize=function(text) return #text*8,16 end,
+            GetWindowDrawList=function() return {} end,
+            Begin=function(name) windows[name]=(windows[name] or 0)+1; return true end,
+            ImDrawListAddText=function(_,size,x,y,color,text) rendered[#rendered+1]=text end
+        }, {__index=function() return noop end})
         EasyInputScripts = {}
         if NativeAvailable then
             EasyInputHandler = {new=function() return {
@@ -65,31 +87,26 @@ def boot(saved, native=True):
                 IsGamepadConnected=function() return true end
             } end}
         end
-        -- Game features and the renderer are boundaries; startup, JSON, logging,
-        -- language, native input polling, menu state and scale run unchanged.
+        -- Game features and saved settings are boundaries. The renderer and
+        -- panels load and draw through the real startup path.
         modules["Features/Settings/Settings"] = {Initialize=function()
             settingsLanguage = require("Core/Language").GetCurrentCode()
             settingsReady = true
-        end}
+        end, Update=noop, Shutdown=function() settingsStopped=true end}
         modules["Features/Features"] = {
             Initialize=function() assert(settingsReady); featuresReady=true end,
             Update=function() featuresUpdated=true end,
+            Draw=noop,
             Shutdown=function() featuresStopped=true end
         }
-        modules["View/MainMenu"] = {Root=function() return "test-root" end}
-        modules["Render"] = {
-            Initialize=function(root)
-                assert(featuresReady and root=="test-root"); renderReady=true
-            end,
-            Draw=function(delta)
-                assert(renderReady and delta>=0 and delta<=0.1)
-                local state = require("Core/State")
-                require("Core/Input").Update(state.Time.Time)
-                state.Update(delta)
-                drawCalls = (drawCalls or 0)+1
-            end,
-            Shutdown=function() require("Core/State").Shutdown(); renderStopped=true end
-        }
+        modules["View/MainMenu"] = {Root=function()
+            assert(featuresReady)
+            return require("Navigation/Submenu").Create("mainmenu.title", function()
+                local widget = require("Widgets/Core/Widget")
+                local label = L("self.godmode.label")
+                widget.Bindable(widget.Begin(label), label, widget.Kinds.Toggle)
+            end)
+        end}
     ''')
     load = lua.eval("require")
     logger = load("Core/Logger")
@@ -97,8 +114,10 @@ def boot(saved, native=True):
     assert lua.globals().logs[1].Text == "[EasyTrainer] bootstrap"
     entry = lua.execute((ROOT / "init.lua").read_text(encoding="utf-8"))
     lua.globals().events["onInit"]()
-    assert entry.Version == "2.5.0" and lua.globals().renderReady
+    assert entry.Version == "2.5.0"
+    assert load("Navigation/Submenu").Current().Title == "mainmenu.title"
     assert lua.globals().package is None
+    assert lua.globals().Language is None
     return lua, load, logger
 
 
@@ -115,9 +134,10 @@ for saved, expected in cases:
                for log in lua.globals().logs.values())
     source = "EasyTrainer 2.5.0 initialized"
     assert lua.globals().logs[len(lua.globals().logs)].Text == "[EasyTrainer] " + language.Text(source)
+    startup_log_count = len(lua.globals().logs)
 
     events["onDraw"]()
-    assert lua.globals().drawCalls == 1 and not state.Menu.Open
+    assert state.Time.Frame == 1 and not state.Menu.Open
     lua.globals().pressedKeys[inputs.VK.F4] = True
     events["onDraw"]()
     assert state.Menu.Open
@@ -134,6 +154,27 @@ for saved, expected in cases:
     assert state.Menu.Open
     lua.globals().gamepadButtons = 0
     events["onDraw"]()
+    assert lua.globals().windows["##EasyTrainerMenu"] > 0
+    assert lua.globals().windows["##EasyTrainerControls"] > 0
+    assert language.Text("Move") in list(lua.globals().rendered.values())
+    assert len(lua.globals().logs) == startup_log_count
+
+    keybind = load("Widgets/KeyBind/KeyBind")
+    lua.globals().pressedKeys[inputs.VK.F3] = True
+    events["onDraw"]()
+    assert keybind.IsCapturing()
+    assert lua.globals().windows["##EasyTrainerBindPopup"] > 0
+    assert language.Get("bindpopup.title").upper() in list(lua.globals().rendered.values())
+    assert len(lua.globals().logs) == startup_log_count
+    lua.globals().pressedKeys[inputs.VK.F3] = False
+    for _ in range(int(keybind.Style.Countdown * 60) + 1):
+        events["onDraw"]()
+    lua.globals().pressedKeys[inputs.VK.Escape] = True
+    events["onDraw"]()
+    assert not keybind.IsCapturing()
+    lua.globals().pressedKeys[inputs.VK.Escape] = False
+    events["onDraw"]()
+    assert len(lua.globals().logs) == startup_log_count
 
     for code in ("zh-cn", "en", "zh-cn"):
         assert language.Load(code)
@@ -148,10 +189,12 @@ for saved, expected in cases:
             assert actual.Text == "[EasyTrainer] Error: " + source
         assert lua.globals().console[len(lua.globals().console)] == actual.Text
 
+    final_log_count = len(lua.globals().logs)
     events["onUpdate"]()
     assert lua.globals().featuresUpdated
     events["onShutdown"]()
-    assert lua.globals().featuresStopped and lua.globals().renderStopped
+    assert lua.globals().featuresStopped and lua.globals().settingsStopped
+    assert len(lua.globals().logs) == final_log_count
 
 lua, load, logger = boot(None, native=False)
 state = load("Core/State")
@@ -165,5 +208,6 @@ events["onOverlayClose"]()
 events["onDraw"]()
 assert not state.Menu.Open
 
-print("CET private module cache (package=nil): real startup, language fallback, translated logs,")
-print("F4 press/hold/release, controller toggle, CET-overlay fallback and shutdown pass.")
+print("CET private module cache (package=nil, Language=nil): real startup, Render, ControlsHud and BindPopup pass.")
+print("Menu/HUD drawing, F3 popup/cancel, F4 press/hold/release, controller toggle,")
+print("language fallback, translated logs, CET-overlay fallback and shutdown pass.")
