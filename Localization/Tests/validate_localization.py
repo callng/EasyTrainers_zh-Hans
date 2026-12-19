@@ -89,6 +89,8 @@ for value, translated in zh["_text"].items():
 for item in zh["_patterns"]:
     assert sorted(re.findall(r"\{\d+\}", item["source"])) == sorted(re.findall(r"\{\d+\}", item["target"])), item
 new_cases = {
+    "English": "English",
+    "Language set to English. Welcome, choomba!": "已切换为英语。欢迎来到夜之城，兄弟！",
     "Cleared keyboard binding for Infinite Health": "已清除“无限生命值”的键盘绑定",
     "Press a key to bind, Del to clear (8)": "按任意键绑定，按 Delete 清除（8）",
     "Added 5000 eddies": "已添加 5000 欧元",

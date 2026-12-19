@@ -62,6 +62,10 @@ def boot(saved, native=True):
                     close=function() return true end}
         end
         GetDisplayResolution = function() return 1920,1080 end
+        dir = function(folder)
+            assert(folder == "lang")
+            return {"en.json", "zh-cn.json"}
+        end
         ImGuiWindowFlags = {NoDecoration=0,NoInputs=0,NoMove=0,NoResize=0,NoSavedSettings=0,
             NoScrollbar=0,NoScrollWithMouse=0,NoFocusOnAppearing=0,NoBringToFrontOnFocus=0}
         ImGuiCond = {Always=0}
@@ -92,7 +96,10 @@ def boot(saved, native=True):
         modules["Features/Settings/Settings"] = {Initialize=function()
             settingsLanguage = require("Core/Language").GetCurrentCode()
             settingsReady = true
-        end, Update=noop, Shutdown=function() settingsStopped=true end}
+        end, Update=noop, Shutdown=function() settingsStopped=true end,
+            SetLanguage=function(code)
+                return require("Core/Language").Load(code)
+            end}
         modules["Features/Features"] = {
             Initialize=function() assert(settingsReady); featuresReady=true end,
             Update=function() featuresUpdated=true end,
@@ -185,6 +192,26 @@ for saved, expected in cases:
     assert list(lua.globals().rendered.values()).count("v2.5.0") == 2
     assert len(lua.globals().logs) == startup_log_count
 
+    languages = language.GetAvailable("lang")
+    assert [(item.code, item.name) for item in languages.values()] == [
+        ("en", "English"), ("zh-cn", "简体中文")]
+    submenu.Open(load("View/Settings/LanguageView").Menu)
+    events["onDraw"]()
+    lua.execute("rendered={}")
+    events["onDraw"]()
+    assert "English" in list(lua.globals().rendered.values()), "English language option was mistranslated"
+    assert "简体中文" in list(lua.globals().rendered.values())
+    for index, code, name in ((4, "en", "English"), (5, "zh-cn", "简体中文")):
+        load("Navigation/Navigation").State.Current = index
+        lua.globals().pressedKeys[inputs.VK.Return] = True
+        events["onDraw"]()
+        assert language.GetCurrentCode() == code, (index, code, language.GetCurrentCode())
+        assert language.GetCurrentName() == name
+        lua.globals().pressedKeys[inputs.VK.Return] = False
+        lua.execute("rendered={}")
+        events["onDraw"]()
+        assert list(lua.globals().rendered.values()).count(name) == 2
+
     for code in ("zh-cn", "en", "zh-cn"):
         assert language.Load(code)
         source = "EasyInputHandler couldn't be created: missing DLL"
@@ -219,4 +246,5 @@ assert not state.Menu.Open
 
 print("CET private module cache (package=nil, Language=nil): real startup, Render, ControlsHud and BindPopup pass.")
 print("Menu/HUD drawing, F3 popup/cancel, F4 press/hold/release, controller toggle,")
-print("footer/About version, language fallback, translated logs, CET-overlay fallback and shutdown pass.")
+print("footer/About version, language menu labels and selection, fallback, translated logs,")
+print("CET-overlay fallback and shutdown pass.")
