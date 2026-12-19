@@ -122,11 +122,11 @@ lua.globals().sheetResult = 2
 assert dropdown.Draw("Category", choice, choices) and choice.Value == 2
 assert choices[2] == "Ripperdoc Vendor"
 lua.globals().sheetResult = None
-colorpicker = load("Widgets/ColorPicker/ColorPicker")
+colors = load("Utils/Color")
 color = table({"R": 0, "G": 0, "B": 0, "A": 1})
-assert colorpicker.FromHex("#12345678", color)
-assert colorpicker.ToHex(color, True) == "#12345678" and color["红色"] is None
-assert not colorpicker.FromHex("#中文", color)
+assert colors.FromHex("#12345678", color)
+assert colors.ToHex(color, True) == "#12345678" and color["红色"] is None
+assert not colors.FromHex("#中文", color)
 print("Actual key names, binding values, dropdown indices and color channels pass.")
 
 notifications = load("Panels/Notification/Notification")
@@ -238,7 +238,6 @@ query.Query = "椅子"
 prop_catalog = cache_load("Features/WorldEditor/PropCatalog")
 vehicle_preset = cache_table({"Values": {"EnginePower": 2, "RearGrip": 3}})
 weapon_preset = cache_table({"Values": {"Damage": 150, "FireRate": 200}})
-map_owner, map_points = cache_table({}), cache_table([])
 item_list = cache_table([{"Id": "same item", "Order": 1, "Quality": 1, "QualityName": "Tier 1", "Weight": 1}])
 weapon_list = cache_table([{"Id": "same weapon", "Order": 1, "Tier": "Tier 1", "Weight": 1}])
 item_page = cache_table({"Quality": 1, "Title": "same list"})
@@ -256,7 +255,6 @@ for code in ("zh-cn", "en", "zh-cn"):
     assert vehicle_summary(vehicle_preset) == cache_lang.Tip("vehicles.performance.presets.summary", cache_table({"power": "2.0", "grip": "3.0"}))
     assert weapon_summary(weapon_preset) == cache_lang.Tip("weapons.tuning.presets.summary", cache_table({"damage": "150", "firerate": "200"}))
     assert sort_items()[1].Label == cache_lang.Get("teleports.sorts.name.label")
-    assert map_view.Overview(map_owner, "same title", map_points)[1].Text == cache_lang.Get("teleports.info.map")
     assert slots()[1] == cache_lang.Tip("weapons.items.loadout.slot", cache_table({"slot": 1}))
     assert len(results()) == (0 if code == "en" else len(prop_catalog.Search("椅子")))
     cache_lua.execute("dropdowns={}")
@@ -273,7 +271,7 @@ for code in ("zh-cn", "en", "zh-cn"):
     assert item_page.Heading == cache_lang.Tip("items.count", cache_table({"count": 1, "title": "same list"}))
     assert weapon_page.Heading == cache_lang.Tip("weapons.items.count", cache_table({"count": 1, "title": "same list"}))
     assert same_type_page.Tip == cache_lang.Tip("weapons.items.types.row", cache_table({"type": "Pistol"}))
-print("Actual paused clock, preset summaries, sort labels, weapon slots, map overview and prop-search caches: language switching pass.")
+print("Actual paused clock, preset summaries, sort labels, weapon slots, teleport and prop-search caches: language switching pass.")
 print("Actual vehicle filters, item/weapon lists, tier selections, teleport details and stationary distances: language switching pass.")
 
 # Execute the real entry point: native input diagnostics must use the saved
@@ -299,5 +297,5 @@ for saved, expected in [(None, "zh-cn"), ({"Language": {"Code": "en"}}, "en"),
     ''')
     entry_point = boot_lua.execute((ROOT / "init.lua").read_text(encoding="utf-8"))
     boot_lua.globals().events["onInit"]()
-    assert entry_point.Version == "2.4.1" and boot_lua.globals().inputLanguage == expected
+    assert entry_point.Version == "2.5.0" and boot_lua.globals().inputLanguage == expected
 print("Actual startup: default Chinese, saved language, fallback and diagnostic initialization order pass.")

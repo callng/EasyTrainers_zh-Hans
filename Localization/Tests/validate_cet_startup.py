@@ -97,7 +97,7 @@ def boot(saved, native=True):
     assert lua.globals().logs[1].Text == "[EasyTrainer] bootstrap"
     entry = lua.execute((ROOT / "init.lua").read_text(encoding="utf-8"))
     lua.globals().events["onInit"]()
-    assert entry.Version == "2.4.1" and lua.globals().renderReady
+    assert entry.Version == "2.5.0" and lua.globals().renderReady
     assert lua.globals().package is None
     return lua, load, logger
 
@@ -113,7 +113,7 @@ for saved, expected in cases:
     source = "Redscript and EasyInputHandler found"
     assert any(log.Text == "[EasyTrainer] " + language.Text(source)
                for log in lua.globals().logs.values())
-    source = "EasyTrainer 2.4.1 initialized"
+    source = "EasyTrainer 2.5.0 initialized"
     assert lua.globals().logs[len(lua.globals().logs)].Text == "[EasyTrainer] " + language.Text(source)
 
     events["onDraw"]()

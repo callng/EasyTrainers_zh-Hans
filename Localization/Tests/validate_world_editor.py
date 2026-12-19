@@ -48,7 +48,7 @@ while gamefacts.Busy():
 assert gamefacts.Total == gamefacts.LoadedCount == len(gamefacts.All) == 13355
 groups = set()
 for category in gamefacts.Categories.values():
-    source = json.loads((ROOT / f"Data/GameFacts/{category.File}.json").read_text(encoding="utf-8"))
+    source = json.loads((ROOT / f"Config/GameFacts/{category.File}.json").read_text(encoding="utf-8"))
     assert list(category.Sources.values()) == source["Sources"]
     for group, raw_group in zip(category.Groups.values(), source["Groups"]):
         groups.add(group.Name)
@@ -77,7 +77,7 @@ for code in ("zh-cn", "en", "zh-cn"):
     assert doc[1].Text == lang.Get("facts.all.categories." + fact.Category.Key + ".label")
     assert doc[2].Text == fact.Name
     assert len(matches(query, gamefacts.All, gamefacts.Version)) == (0 if code == "en" else len(results))
-print(f"All 13,355 fact identifiers, values and sources preserved; {len(groups)} group names, bilingual search and info caches pass.")
+print(f"All {gamefacts.Total:,} fact identifiers, values and sources preserved; {len(groups)} group names, bilingual search and info caches pass.")
 
 # Draw the new censorship toggle through the real menu and Ref setter.
 lua.execute('''
@@ -105,7 +105,7 @@ for code in ("zh-cn", "en", "zh-cn"):
 print("Actual censorship menu toggle, help and stored fact IDs/values: Chinese/English pass.")
 
 # Check all location fields and every fallback variant from upstream map filters.
-locations = json.loads((ROOT / "Data/Locations.json").read_text(encoding="utf-8-sig"))
+locations = json.loads((ROOT / "Config/Locations.json").read_text(encoding="utf-8-sig"))
 location_count = 0
 for creator in locations["creators"]:
     for location in creator["locations"]:
@@ -159,12 +159,12 @@ lua.execute('''
 ''')
 hud = load("Features/WorldEditor/Hud")
 prepare = find(hud.Draw, "Prepare")
-shadow = find(hud.Draw, "ShadowText")
+draw_helpers = find(hud.Draw, "Draw")
 for code, expected in (("zh-cn", "世界编辑器"), ("en", "World Editor"), ("zh-cn", "世界编辑器")):
     lang.Load(code)
     row = table([{"Text": "World Editor", "Color": "Text", "Gap": 0}])
     prepare(row, 16)
     assert expected in list(lua.globals().measured.values())
-    shadow(0, 0, 1, "World Editor", 16, 1)
+    draw_helpers.TextCentered(0, 0, 400, 40, 1, "World Editor", 16)
     assert lua.globals().rendered[len(lua.globals().rendered)].Text == expected
 print("Actual editor copy/delete/paste, skipped details and HUD measurement/drawing pass.")

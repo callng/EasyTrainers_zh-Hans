@@ -1,23 +1,25 @@
 # EasyTrainer 简体中文汉化
 
-基于 [Avi6481 / EasyTrainers](https://github.com/Avi6481/EasyTrainers) 的简体中文汉化分支，当前基线为 **2.4.1**（上游提交 `de52e80e96bd366ccae3826f294553adc7492c17`）。原作者为 Avi；汉化已获原作者许可。
+基于 [Avi6481 / EasyTrainers](https://github.com/Avi6481/EasyTrainers) 的简体中文汉化分支，当前基线为 **2.5.0**（上游提交 `8d744b83b41bf058c0f66826537861dc15c04906`）。原作者为 Avi；汉化已获原作者许可。
 
 保留原版功能、英语选项和作者署名，汉化菜单、帮助说明、通知、物品与武器分类、载具菜单、传送地点及新版地图、黑墙能力、武器调校和世界编辑器等界面。采用《赛博朋克 2077》的肉体、反应、技术能力、镇定、专长、街头声望、义体、快速破解、不朽等用语。
 
 ## 安装汉化
 
+
 1. 退出游戏，备份现有的 `EasyTrainer` 文件夹和个人配置。
-2. 安装原作者对应版本的完整 EasyTrainer，以及其要求的 Cyber Engine Tweaks（CET）、RED4ext、redscript 等前置。本仓库维护 Lua 汉化与字体修复，不包含原作者的 DLL 或 REDscript；这些组件继续使用原作者发布的版本。前置包括 CET、RED4ext、redscript、EasyInputHandler 和 EasyTrainerUtility，后两个原生组件随原作者下载包提供。**当前 Lua 基于 2.4.1，请使用对应的完整原版安装包和配套原生组件。**
+2. 安装原作者对应版本的完整 EasyTrainer，以及其要求的 Cyber Engine Tweaks（CET）、RED4ext、redscript 等前置。本仓库维护 Lua 汉化与字体修复，不包含原作者的 DLL 或 REDscript；这些组件继续使用原作者发布的版本。前置包括 CET、RED4ext、redscript、EasyInputHandler 和 EasyTrainerUtility，后两个原生组件随原作者下载包提供。**当前 Lua 基于 2.5.0，请使用对应的完整原版安装包和配套原生组件。**
 3. 下载本仓库 ZIP（绿色 `Code` → `Download ZIP`）并解压。将解压目录内的运行文件覆盖到游戏中的以下目录，使 `init.lua` 直接位于 `EasyTrainer` 文件夹内：
 
    ```text
    <游戏根目录>\bin\x64\plugins\cyber_engine_tweaks\mods\EasyTrainer\
    ```
 
-   升级时备份并保留整个个人 `Config` 目录。2.4 系列使用 `Config/Settings.json` 保存界面、语言和快捷键，`Config/Options.json` 保存功能选项、传送点与调校预设，`Config/WorldEditorSaves.json` 保存世界编辑器场景；本仓库仅附带 `Config/.gitkeep`。新版会在启动时尝试读取并迁移 Mod 根目录中的同名配置；若初始化配置写入失败，则回退到根目录保存。世界编辑器场景在保存失败时也会尝试写入根目录。若有这些根目录文件，也请一并备份保留。从 2.3 升级时，旧格式设置、快捷键和预设需在新版中重新确认；场景模块可读取旧的 `Config/JSON/WorldEditorSaves.json`。
+   升级时备份并保留整个个人 `Config` 目录。2.5 系列使用 `Config/Settings.json` 保存界面、语言和快捷键，`Config/Options.json` 保存功能选项、传送点与调校预设，`Config/WorldEditorSaves.json` 保存世界编辑器场景；仓库不附带个人配置文件。新版会在启动时尝试读取并迁移 Mod 根目录中的同名配置；若初始化配置写入失败，则回退到根目录保存。世界编辑器场景在保存失败时也会尝试写入根目录。若有这些根目录文件，也请一并备份保留。从 2.3 升级时，旧格式设置、快捷键和预设需在新版中重新确认；场景模块可读取旧的 `Config/JSON/WorldEditorSaves.json`。
 
-   本仓库根目录就是 Mod 目录，不要多套一层 `EasyTrainers_zh-Hans-main`。至少完整复制 `Assets`、`Config`、`Core`、`Data`、`Features`、`Navigation`、`Panels`、`Style`、`Utils`、`View`、`Widgets`、`lang`、`Localization`、`Render.lua` 和 `init.lua`。通过 Git 克隆时不需要复制 `.git`。
-4. 首次安装默认选择简体中文；已有 2.4 配置保留原来的语言选择。进入 `Settings → Language → 简体中文` 切换。中文界面可在“设置 → 语言”中切回 English。
+
+   本仓库根目录就是 Mod 目录，不要多套一层 `EasyTrainers_zh-Hans-main`。至少完整复制 `Config`、`Core`、`Data`、`Features`、`Navigation`、`Panels`、`Style`、`Utils`、`View`、`Widgets`、`lang`、`Localization`、`Render.lua` 和 `init.lua`。通过 Git 克隆时不需要复制 `.git`。
+4. 首次安装默认选择简体中文；已有 2.5 配置保留原来的语言选择。进入 `Settings → Language → 简体中文` 切换。中文界面可在“设置 → 语言”中切回 English。
 5. 武器、义体、载具、专长等数据库名称优先使用游戏自身的本地化。建议将游戏文字语言设为简体中文，以使用官方译名。外部 Mod 未提供中文的名称、内部 ID、作者姓名和自定义输入保留原样。
 
 使用模组管理器时，按原 Mod 的方式部署这些文件；下方字体工具必须从**实际游戏目录中的部署副本**运行。
@@ -28,21 +30,19 @@
 
 大多数能力可即时启用或关闭。角色属性、物品、金钱、车库、调校和游戏事实会产生真实的游戏变化，并随游戏存档保存；尝试前请备份存档。
 
-本次同步上游提交 `de52e80`，版本号仍为 2.4.1：
+本次同步上游提交 `8d744b8`，版本升级至 2.5.0：
 
-- 游戏事实 → 内容审查新增“读档后保持”，可在读档后重新应用设置；补齐开关、帮助说明和恢复数值日志的中文。
-- 普通配置初始化及世界编辑器场景支持根目录回退，并补齐配置回退日志的中文。
-- 开始读档或玩家实体分离时结束当前会话，重置功能状态并回收内存；补齐新增会话日志的中文。
+- 同步 2.5.0 的 ESP、HUD、覆盖层、视觉效果、手电筒、首次装备、载具飞行、汽车控制、我的武器、已拥有物品、调试报告及更多世界编辑器功能。
+- 数据目录随上游迁移到 Config/GameFacts、Config/Locations.json 和 Config/MapPins.json，汉化测试同步更新路径和资源完整性清单。
+- 保留内容审查读档后保持、配置路径回退、会话生命周期清理、中文显示适配与 CET 菜单初始化修复。
 
-保留此前的 2.4 全面重构、2.4.1 能力修复、中文显示适配与 CET 菜单初始化修复。
-
-汉化覆盖 2,632 个上游语言键、动态通知与计量单位、键鼠和手柄帮助、界面测试页、2,212 条传送地点、9,782 条物件记录，以及游戏事实分组和信息面板。物件支持中文或英文搜索；游戏事实名称、来源脚本、数据库 ID、资源路径、型号、尺寸、变体后缀及自定义输入保留原始数据。
+汉化覆盖 4,917 个上游语言键、动态通知与计量单位、键鼠和手柄帮助、界面测试页、2,212 条传送地点、9,782 条物件记录，以及游戏事实分组和信息面板。物件支持中文或英文搜索；游戏事实名称、来源脚本、数据库 ID、资源路径、型号、尺寸、变体后缀及自定义输入保留原始数据。
 
 世界编辑器可使用自由镜头、生成物件与载具、选择和搬运、编辑位置与旋转、附着、复制粘贴、撤销重做和场景保存。在“设置 → 快捷键 → 世界编辑器”中为编辑器开关及操作绑定按键。
 
 ### 打开菜单
 
-新版默认键盘按键为 **F4**，手柄组合为 **RB + 方向键右**，可在“设置 → 快捷键”中修改。已有 2.4 配置可能使用其他组合；旧版 `Config/JSON/bindings.json` 中的 Insert 不再作为新版默认配置加载。
+新版默认键盘按键为 **F4**，手柄组合为 **RB + 方向键右**，可在“设置 → 快捷键”中修改。已有 2.5 配置可能使用其他组合；旧版 `Config/JSON/bindings.json` 中的 Insert 不再作为新版默认配置加载。
 
 ### 原生组件源码
 
@@ -120,7 +120,7 @@ config.json.before-EasyTrainer-zh-*.bak
 ## 致谢与授权
 
 - EasyTrainer 原作者：Avi / Avi6481；[上游仓库](https://github.com/Avi6481/EasyTrainers)。原作者的关于页面、署名和链接保留。
-- 传送地点数据 `Data/Locations.json`：LocationKingGRP，按上游新版署名保留。
+- 传送地点数据 `Config/Locations.json`：LocationKingGRP，按上游新版署名保留。
 - Noto Sans SC 字体来自 CET 官方仓库，版权归字体原作者所有，按 SIL OFL 1.1 分发，详见随附许可证和字体来源说明。
 - 本汉化基于原作者许可维护；此说明不替原作者代码、DLL 或第三方资源重新指定许可证。
 

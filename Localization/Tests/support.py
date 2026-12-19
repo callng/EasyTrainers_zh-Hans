@@ -25,7 +25,7 @@ def fixture():
     lua.execute('''
         spdlog={info=function() end, error=function() end}
         print=function() end
-        package.loaded["Core/JsonHelper"] = {Read=ReadJson, ReadOptional=ReadJson}
+        package.loaded["Core/JsonHelper"] = {Read=ReadJson, ReadOptional=ReadJson, ReadQuiet=ReadJson}
         dir=function() return {"en.json", "zh-cn.json"} end
         function FindHelper(root, name, seen)
             if type(root)~="function" and type(root)~="table" then return end
@@ -83,6 +83,7 @@ def display_fixture(lua, load):
             Time={Frame=0,Time=0,Delta=0.1}, Menu={X=40,Y=40,Width=600,Height=500,Open=true,Cursor=false},
             Device={Device=1},Devices={Keyboard=1,Controller=2,Mouse=3},SetTyping=noop
         }
+        package.loaded["Core/State"].IsController=function() return false end
         package.loaded["Navigation/Navigation"]={State={Editing=false,EditPressed=false},
             MoveDown=noop,MoveUp=noop,RowY=function() return 0 end,RowStep=function() return 36 end,
             Content=function() return {X=0,Y=0,Width=600,Height=500} end,

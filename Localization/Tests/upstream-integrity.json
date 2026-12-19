@@ -1,39 +1,29 @@
 {
-  "commit": "de52e80e96bd366ccae3826f294553adc7492c17",
+  "commit": "8d744b83b41bf058c0f66826537861dc15c04906",
   "files": {
-    "Assets/Icons/ItemIcons.lua": "ea38cc059aee1378a74b6ed816958d622a01e36c5e9ee0d7816d78f5537ff1d0",
-    "Assets/Icons/ItemIcons0.png": "f8229dfe5d644f39cb51ec3d1a0dcbc6795217a6ac1ed5ef82c85e42087b94a4",
-    "Assets/Icons/ItemIcons1.png": "947cd15c5fcf30976e479a5bcc5d5b8e53011af55f3f05a66ddbaa24961c078f",
-    "Assets/Icons/ItemIcons2.png": "c5296fac910cee3fc4ca5f36dea13cb7ac5c5444c2bc78dff121d7dc3fa7eef1",
-    "Assets/Icons/VehicleIcons.lua": "211c40ce8aa1ea67d8ae7533c8093b94810efcfb2cb4e06c547d4f0f86af014e",
-    "Assets/Icons/VehicleIcons0.png": "9349818038f909510088c7fb9bf90e2c5c4ccc2d89e71411ae2d9f163ac24baf",
-    "Assets/Icons/WeaponIcons.lua": "fdae4109e43d64441fe7061a583a4fbd6736a557319deb6e93b5afe43870bee0",
-    "Assets/Icons/WeaponIcons0.png": "4f9fc0159a1ff7e33c3e8744062af4fc09e0583b23151d06987e127b2541b063",
-    "Assets/Icons/WeaponIcons1.png": "44956f51ba59b82d657cd0c0a78cf092302e929d50b74b758847023751065f64",
-    "Assets/Map/NightCity.png": "d5c0d1161f691f01833a6a58552402ca282746c18d82a484ccd555fcc26ab545",
-    "Data/GameFacts/Dogtown.json": "5c997febf7b1bb15c5c4250508c2cabb29448e8c810c7760989037b18bb5da36",
-    "Data/GameFacts/Fixes.json": "c2155b0c6c6981110d7e30cf2df0c85770dd7d240387cf9d5b7c3445b05b25dc",
-    "Data/GameFacts/Gigs.json": "30a8948d84e179ffbf52b2318c8b4a2c9ede4e6cd8ead06ea8c67f7a724c54bc",
-    "Data/GameFacts/Holocalls.json": "4fefc81d03304939ef7654ace5c61caf4b9567baa171236385d8feacb22fbd2b",
-    "Data/GameFacts/Index.json": "8cbdc4c530ced1bba1a114a092114cb34d8628665dedc3851dd44e3c081fbbe6",
-    "Data/GameFacts/MainStory.json": "4d03de437e4eb1777a0b8d4857d2b2b2077df1612fe751f2f0fc90d263671a4b",
-    "Data/GameFacts/MinorQuests.json": "3296dcb318d93446cc9ccfedb98c30ebcd36acfedf9656329c04e57e9778b2a8",
-    "Data/GameFacts/Ncpd.json": "296ef091d13474898227db0c3946624b74319adbf3e184a5d70aae9988ddf935",
-    "Data/GameFacts/OpenWorld.json": "a68959cf9b59691b67a61e93c07b6d196de058fe85ce018900103f56eff75d91",
-    "Data/GameFacts/PhantomLiberty.json": "8020189f97ad0dea5858004329ab100f51300daa2ec5127e673ec04c93d71bbc",
-    "Data/GameFacts/Romance.json": "fabcf71d03d8563540d822206c1c79fdb7259cb76c22ed1075c39e41aad4f610",
-    "Data/GameFacts/SideJobs.json": "1a18ec0ad5af2d86a82149b784b5d029a5372838907363ef02821dd43925b1b7",
-    "Data/GameFacts/System.json": "bce63812d43dee1c137a5dfab2254af06b929a0aa2c892958ae0bc4fc6bcb585",
-    "Data/GameFacts/Vehicles.json": "c6b9f0892aa2cf62ed0f844497d6231c601d6144101bde7732d58ac1e1884223",
-    "Data/Locations.json": "1a83fe90e6993e8f4d5ade5b1c68c5c3f9b5db2db97794a4e7ef022a474d4700",
-    "Data/MapPins.json": "1aea00df0691363873a5c783ee3be36de836ac2318b3feb849ff083f5225cf77",
+    "Config/GameFacts/Dogtown.json": "5c997febf7b1bb15c5c4250508c2cabb29448e8c810c7760989037b18bb5da36",
+    "Config/GameFacts/Fixes.json": "c2155b0c6c6981110d7e30cf2df0c85770dd7d240387cf9d5b7c3445b05b25dc",
+    "Config/GameFacts/Gigs.json": "30a8948d84e179ffbf52b2318c8b4a2c9ede4e6cd8ead06ea8c67f7a724c54bc",
+    "Config/GameFacts/Holocalls.json": "4fefc81d03304939ef7654ace5c61caf4b9567baa171236385d8feacb22fbd2b",
+    "Config/GameFacts/Index.json": "8cbdc4c530ced1bba1a114a092114cb34d8628665dedc3851dd44e3c081fbbe6",
+    "Config/GameFacts/MainStory.json": "4d03de437e4eb1777a0b8d4857d2b2b2077df1612fe751f2f0fc90d263671a4b",
+    "Config/GameFacts/MinorQuests.json": "3296dcb318d93446cc9ccfedb98c30ebcd36acfedf9656329c04e57e9778b2a8",
+    "Config/GameFacts/Ncpd.json": "296ef091d13474898227db0c3946624b74319adbf3e184a5d70aae9988ddf935",
+    "Config/GameFacts/OpenWorld.json": "a68959cf9b59691b67a61e93c07b6d196de058fe85ce018900103f56eff75d91",
+    "Config/GameFacts/PhantomLiberty.json": "8020189f97ad0dea5858004329ab100f51300daa2ec5127e673ec04c93d71bbc",
+    "Config/GameFacts/Romance.json": "fabcf71d03d8563540d822206c1c79fdb7259cb76c22ed1075c39e41aad4f610",
+    "Config/GameFacts/SideJobs.json": "1a18ec0ad5af2d86a82149b784b5d029a5372838907363ef02821dd43925b1b7",
+    "Config/GameFacts/System.json": "bce63812d43dee1c137a5dfab2254af06b929a0aa2c892958ae0bc4fc6bcb585",
+    "Config/GameFacts/Vehicles.json": "c6b9f0892aa2cf62ed0f844497d6231c601d6144101bde7732d58ac1e1884223",
+    "Config/Locations.json": "1a83fe90e6993e8f4d5ade5b1c68c5c3f9b5db2db97794a4e7ef022a474d4700",
+    "Config/MapPins.json": "1aea00df0691363873a5c783ee3be36de836ac2318b3feb849ff083f5225cf77",
     "Data/PropCatalog.lua": "a6211b9d57007f80019824137cade9707b5f37f342b715b7959e4fe3f0ad9a08",
-    "lang/en.json": "d75360d0c88fdc5ca5e37296f749bb8a0184d3f2664d5530729da7bfc3002eb2"
+    "lang/en.json": "98746b7b4fab2978adbe47dfbb0ddd5be8d69c2dde066ba4d36a1e0cd8bd4236"
   },
   "duplicate_keys": {
     "lang/en.json": {
       "special": 1
     }
   },
-  "note": "The fixed upstream English file repeats weapons.special as a heading and as an object. Its complete hash is verified; the heading uses the explicit Special Weapons display fallback."
+  "note": "The upstream English file repeats weapons.special as a heading and as an object. Its complete hash is verified; the heading uses the explicit Special Weapons display fallback. Data resources follow the 2.5.0 Config migration."
 }

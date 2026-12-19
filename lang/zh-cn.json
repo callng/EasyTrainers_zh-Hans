@@ -60,6 +60,10 @@
     "uitest": {
       "label": "界面测试",
       "tip": "逐一测试各类控件并实时显示耗时，帮助定位卡顿。"
+    },
+    "misc": {
+      "label": "杂项",
+      "tip": "HUD、覆盖层、ESP、视觉效果、手电筒和首次装备动画。"
     }
   },
   "development": {
@@ -247,6 +251,10 @@
     "maxskills": {
       "label": "全部技能升满",
       "tip": "将全部技能提升至最高等级。"
+    },
+    "raiseskills": {
+      "label": "提升技能",
+      "tip": "将上方各项技能提升至你设定的等级。技能不会自动降级。"
     }
   },
   "teleports": {
@@ -304,7 +312,8 @@
     },
     "autowaypoint": {
       "label": "自动传送到导航点",
-      "tip": "在地图上设置新导航点后，立即传送至该位置。"
+      "tip": "在地图上设置新导航点后，立即传送至该位置。",
+      "done": "已传送至你的导航点。"
     },
     "safelanding": {
       "label": "安全着陆",
@@ -376,7 +385,12 @@
       },
       "default": "地点 {count}",
       "none": "尚未保存任何地点",
-      "edittip": "重命名、移动或删除此地点。"
+      "edittip": "重命名、移动或删除此地点。",
+      "deleteall": {
+        "label": "删除全部已保存地点",
+        "tip": "长按删除所有已保存地点。",
+        "done": "已删除全部已保存地点。"
+      }
     },
     "spot": {
       "title": "编辑地点",
@@ -418,13 +432,14 @@
     "autoobjective": {
       "label": "自动传送至任务标记",
       "tip": "当前追踪的任务目标变化时，自动传送。",
-      "done": "已传送到新的任务目标。"
+      "done": "已传送到新的任务目标。",
+      "warn": "自动传送至任务标记已开启。如果反复传送，请将其关闭。"
     },
     "teleportto": {
       "label": "传送目标类型",
       "tip": "选择类型，以传送到最近的该类地点。",
-      "none": "地图上没有此类地点。",
-      "done": "已传送到 {name}。"
+      "none": "当前筛选条件下没有符合的{type}。",
+      "done": "已传送至 {name}，距离 {distance}。"
     },
     "tonearest": {
       "label": "传送到最近地点",
@@ -434,6 +449,36 @@
       "label": "区域",
       "tip": "仅列出所选城区内某个区域的地点。",
       "all": "全部区域"
+    },
+    "up": {
+      "label": "向上瞬移",
+      "tip": "向上移动 50 米。请保持“安全着陆”开启。"
+    },
+    "ftwait": {
+      "label": "解锁快速旅行等待",
+      "tip": "“解锁全部快速旅行”在每个地点等待的时间。"
+    },
+    "unlockft": {
+      "label": "解锁全部快速旅行",
+      "tip": "前往每个已锁定的快速旅行点，完成后返回原位。过程需要一段时间，且无法撤销。",
+      "vehicle": "先下车。",
+      "story": "当前剧情暂时把你留在这里，请稍后再试。",
+      "alldone": "全部快速旅行点已解锁。",
+      "start": "解锁{count}快速旅行点。你可以在传送页面停止它。",
+      "progress": "解锁快速旅行：{step} / {total}。",
+      "halted": "快速旅行解锁已停止，剧情需要你在这里。已解锁 {count}。",
+      "nothing": "什么都没有解锁。剧情可能会阻碍它，请稍后再试。",
+      "finished": "解锁了{count}快速旅行点。",
+      "finishedmissed": "解锁了{count}快速旅行点。 {missed}没有解锁。",
+      "stopped": "停了。解锁了{count}快速旅行点。",
+      "stoppedmissed": "停了。解锁了{count}快速旅行点。 {missed}没有解锁。",
+      "busy": "先停止快速旅行解锁。",
+      "failed": "快速旅行解锁在发生错误后停止。"
+    },
+    "stopft": {
+      "label": "停止解锁快速旅行",
+      "tip": "停止解锁，并返回开始操作时的位置。",
+      "idle": "快速旅行解锁当前未运行。"
     }
   },
   "welcome": {
@@ -464,6 +509,12 @@
         "label": "鼠标指针",
         "keys": "X"
       }
+    },
+    "notes": {
+      "save": "现在创建一个新的保存并保留它。有些选项会永久改变你的剧情、你的角色或你的物品。",
+      "bugs": "训练师可能有错误。如果你找到了，请在模组评论中告诉我。",
+      "holds": "无法撤销的行需要你按住 Enter 或 A。",
+      "remove": "在删除训练器之前，请关闭其选项，清除“设置”>“训练器效果”并保存。"
     }
   },
   "notify": {
@@ -483,14 +534,20 @@
       "respec": "加点已重置。已返还 {perk} 个专长点数、{attribute} 个属性点数和 {relic} 个 Relic 点数。",
       "maxlevel": "角色等级与街头声望已升满。",
       "maxskills": "全部技能已升满。",
-      "alreadymax": "已经达到最高等级。"
+      "alreadymax": "已经达到最高等级。",
+      "setabove": "首先将技能设置为高于其水平。",
+      "raised": {
+        "one": "技能提升1点。",
+        "many": "已提升 {count} 项技能。"
+      }
     },
     "self": {
       "cleared": "已清除 {count} 类负面状态。",
       "nothingtoclear": "没有需要清除的负面状态。",
       "lost": "已让 {count} 名敌人失去你的踪迹。",
       "noenemies": "没有敌人在追踪你。",
-      "restored": "生命值、耐力、内存与氧气已回满。"
+      "restored": "生命值、耐力、内存与氧气已回满。",
+      "policeoff": "这个剧情已经让警方关掉了。"
     },
     "vehicles": {
       "garagesave": "车库变更会写入游戏存档。请先保存，以便恢复。",
@@ -500,7 +557,78 @@
       "spawnfailed": "无法生成此载具。",
       "despawned": "已移除 {count} 辆生成的载具。",
       "repaired": "载具已修复。",
-      "reloaded": "载具列表已重新加载，共 {count} 辆。"
+      "reloaded": "载具列表已重新加载，共 {count} 辆。",
+      "fly": {
+        "seat": "坐上驾驶座即可飞行。",
+        "cantfly": "这个是不会飞的",
+        "wrecked": "这辆车已损坏。",
+        "autodrive": "首先关闭自动驾驶。",
+        "held": "游戏正在保留该载具，请稍后重试。",
+        "gaveup": "游戏不会让这辆车飞起来。",
+        "water": "你水喝多了首先飞越陆地。",
+        "off": "首先关闭飞行器。"
+      },
+      "story": {
+        "holding": "这个剧情将你困在这辆车里。",
+        "scene": "不是在剧情场景中。"
+      },
+      "driveronly": "只能从驾驶座上。",
+      "notthis": "不在这辆车上。",
+      "cruise": {
+        "on": "巡航控制：{speed}。",
+        "off": "巡航控制关闭。",
+        "first": "先向前行驶，然后按巡航控制。"
+      },
+      "eject": {
+        "race": "不是在比赛期间。",
+        "driver": "只能在驾驶座上工作。",
+        "seat": "等到你坐在座位上。",
+        "autodrive": "首先关闭自动驾驶。",
+        "paused": "游戏暂停时不会。",
+        "water": "不在水下。",
+        "room": "你上面没有空间。",
+        "kept": "游戏让你呆在车里。",
+        "failed": "无法从这里启动你。"
+      },
+      "strip": {
+        "none": "上车或瞄准一辆。",
+        "far": "那辆车太远了。",
+        "wrecked": "那辆车已经报废了。",
+        "story": "剧情需要这样一个人。",
+        "own": "不是在你自己的车上。",
+        "traffic": "只有你产生的交通和载具。",
+        "done": "零件被撞掉了。",
+        "mine": "零件被撞掉了。恢复丢失的零件可以将它们带回来。"
+      },
+      "restore": {
+        "busy": "已经恢复了，稍等。",
+        "driver": "先坐到驾驶座上。",
+        "story": "剧情使用的是这辆车，所以不能更换。",
+        "others": "这辆车里还有其他人。",
+        "stuck": "你无法出去，所以什么也没有交换。"
+      },
+      "car": {
+        "none": "上车或先生成一辆。",
+        "wrecked": "这辆车坏了。",
+        "noradio": "这辆车没有收音机。",
+        "bike": "自行车没有这个。",
+        "enginelocked": "这个剧情现在就掌握了引擎。",
+        "notrunk": "这辆车没有后备箱。",
+        "nohood": "这辆车没有引擎盖。",
+        "nodoor": "这辆车在那里没有门。",
+        "gone": "那部分已经脱落了。",
+        "opened": "门打开了。",
+        "closed": "门关着。",
+        "nowindows": "这辆车的车窗不能摇下。",
+        "windowsdown": "车窗放下来。",
+        "windowsup": "车窗打开。",
+        "engineoff": "引擎关闭。",
+        "engineon": "引擎启动。",
+        "nohorn": "这辆车的喇叭关了。",
+        "domestory": "剧情现在控制着穹顶。",
+        "nosiren": "这辆车没有警报器。",
+        "radiolocked": "收音机现在已被锁定。"
+      }
     },
     "paint": {
       "unsupported": "此载具没有 CrystalCoat 晶彩车衣涂层，无法改变颜色。",
@@ -543,7 +671,45 @@
       "addedsome": "已添加 {count} 件武器，{failed} 件添加失败。",
       "nothingtoremove": "你未拥有当前显示的任何武器。",
       "nothingshown": "当前未显示任何武器。",
-      "noneremoved": "你没有可移除的武器。"
+      "noneremoved": "你没有可移除的武器。",
+      "kept": "{name} 属于已装备武器或任务武器，予以保留。",
+      "dropped": "已丢弃 {name} ×{count}。",
+      "dropfailed": "无法丢弃 {name}。",
+      "donthave": "你没有任何可以丢弃的东西。",
+      "why": "{name}：{reason}",
+      "mine": {
+        "gone": "该武器不再在你的库存中。",
+        "notthere": "它已经不存在了。",
+        "quest": "任务物品保留在原处。",
+        "worn": "先把它取下来。",
+        "nostash": "储藏室不接受这些。",
+        "toofar": "拿不到你这里的储藏处。靠近你的载具或公寓。",
+        "worthless": "它不值任何东西。",
+        "failed": "那在这里行不通。",
+        "dropped": "已丢弃 {name}。",
+        "stashed": "已将 {name} 存入藏身处。",
+        "sold": "已出售 {name}，获得 {eddies} 欧元。",
+        "removed": "已移除 {name}。",
+        "cantequip": "你还不能装备这个。",
+        "storyputs": "这个剧情把它穿上了，它就脱不下来了。",
+        "storyneeds": "剧情现在需要它。",
+        "slotstory": "这个剧情需要现在那个位置上的内容。",
+        "already": "{name} 已经在该栏位。",
+        "equipped": "已将 {name} 装备到武器槽 {slot}。",
+        "notworn": "{name} 尚未装备。",
+        "tookoff": "已卸下 {name}。",
+        "holdcopy": "长按“复制”以复制任务武器 {name}。",
+        "copyfailed": "无法复制 {name}。",
+        "copied": "已复制 {name}。",
+        "tier": "{name} 已调整为 {tier}。",
+        "stuck": "无法卸下 {name}。",
+        "iconic": "不朽武器保留。将“显示”设置为“不朽”以移动它们。"
+      },
+      "blackwalloff": "那个是禁区。",
+      "blackwallfailed": "黑墙并没有接受这一点。",
+      "blackholeroom": "那里没有黑洞的空间。",
+      "pickuptaught": "知道了。射击将其扔掉。",
+      "magnettaught": "射击将其全部炸毁。"
     },
     "items": {
       "added": "已添加 {name} ×{count}。",
@@ -563,6 +729,70 @@
         "unlocked": "已解锁 {count} 张新制作图纸。",
         "known": "你已掌握这些制作图纸。",
         "failed": "无法解锁这些制作图纸。"
+      },
+      "refused": "{name}：{reason}",
+      "kept": "{name}：任务物品和已穿戴装备会予以保留。",
+      "dropped": "已丢弃 {name} ×{count}。",
+      "droppededdies": "已丢弃 {count} 欧元。",
+      "notenougheddies": "你没有那么多漩涡。",
+      "why": {
+        "quest": "任务物品无法移除或丢弃。",
+        "nodrop": "不能把它丢在这里。",
+        "notowned": "你没有一个可以丢弃的。",
+        "full": "你的堆栈已经满了。"
+      },
+      "stash": {
+        "toofar": "拿不到你这里的储藏处。靠近你的载具或公寓。"
+      },
+      "owned": {
+        "failed": "{name}：这在这里不起作用。",
+        "many": "{count} 件 {name}",
+        "nothing": "此列表中的任何内容都无法移动。",
+        "one": "1 件",
+        "items": "{count} 件物品",
+        "stayed": "{count} 件物品未作更改。",
+        "why": {
+          "gone": "它已经不存在了。",
+          "quest": "任务物品保留在原处。",
+          "keycard": "钥匙卡留下来，门可能需要它。",
+          "iconic": "不朽物品会予以保留。将阶级设为“不朽”后才能移动。",
+          "worn": "先把它取下来。",
+          "story": "剧情需要它。",
+          "nostash": "储藏室不接受这些。",
+          "worthless": "它不值任何东西。"
+        },
+        "said": {
+          "drop": "丢弃了 {what}。",
+          "remove": "已移除 {what}。",
+          "stash": "将 {what} 移至你的储藏室。",
+          "sell": "出售 {what} 换成 {sum} 欧元。",
+          "takeout": "已取出 {what}。",
+          "unstash": "已从储藏处移除 {what}。"
+        },
+        "use": {
+          "gone": "{name}：该物品已不存在。",
+          "cyberware": "{name}：这件义体只能由义体医生为你安装。",
+          "quickhack": "{name}：请在网络接入仓界面安装。",
+          "mod": "{name}：请在武器或服装界面安装。",
+          "storyneeds": "{name}：当前剧情需要保留此物品。",
+          "storyputs": "{name}：剧情会自动装备此物品，而且无法卸下。",
+          "tookoff": "已卸下 {name}。",
+          "failed": "{name}：这在这里不起作用。",
+          "onslot": "{name} 已在你的快速槽中。",
+          "cantequip": "{name}：你还不能装备这个。",
+          "already": "{name} 已经存在。",
+          "slotstory": "这个剧情需要现在那个位置上的内容。",
+          "equipped": "已装备 {name}。",
+          "nothing": "{name}：这里没有什么可以用的。",
+          "used": "已使用 {name}。"
+        }
+      },
+      "drop": {
+        "vehicle": "先下车。",
+        "quest": "任务物品无法丢弃。",
+        "equipped": "先把装备拆了。",
+        "blocked": "游戏不允许你放弃这个。",
+        "usedatonce": "这个一拿到手就可以使用。"
       }
     },
     "world": {
@@ -579,7 +809,21 @@
       "factfailed": "{name} 未发生变化。",
       "factname": "请先输入游戏事实名称。",
       "gamefactsloaded": "已加载 {count} 条游戏事实。",
-      "gamefactsfailed": "无法读取游戏事实数据。"
+      "gamefactsfailed": "无法读取游戏事实数据。",
+      "choiceset": "已将 {name} 设为 {value}。",
+      "arcadealready": "{game}：你已经占据第一名。",
+      "arcadewon": "{game}：已登上第一名。",
+      "clocklocked": "游戏现在不会让时钟改变。",
+      "frozen": "时间冻结在{time}。",
+      "preset": "{name}。当前时间：{time}。",
+      "skippeddays": {
+        "one": "已跳过 1 天。当前时间：{time}。",
+        "many": "已跳过 {count} 天。当前时间：{time}。"
+      },
+      "skippedhours": {
+        "one": "已跳过 1 小时。当前时间：{time}。",
+        "many": "已跳过 {count} 小时。当前时间：{time}。"
+      }
     },
     "worldeditor": {
       "leavevehicle": "请先下车，再开启世界编辑器。",
@@ -728,6 +972,57 @@
       "mayreturn": "已移除“{name}”，该效果可能再次出现。",
       "nothing": "没有可清除的修改器效果。",
       "clearedall": "已清除 {count} 个修改器效果。"
+    },
+    "hud": {
+      "slot": "HUD 主题：自定义 {slot}。",
+      "piecereset": "{name} 已还原。",
+      "resetall": "HUD 布局和配色已还原。",
+      "fadecovers": "RGB 淡入淡出已打开并覆盖你的主题。把它关掉看看这个。",
+      "needsarchive": "未安装 HUD 主题文件。"
+    },
+    "misc": {
+      "vision": {
+        "reset": "视力恢复正常。"
+      },
+      "flashlight": {
+        "reset": "手电筒设置重置。",
+        "nolight": "这具身上没有手电筒。",
+        "night": "仅在夜间开启，因此在 19:00 亮起。",
+        "aim": "当你瞄准时它会亮起。"
+      },
+      "firstequip": {
+        "cleared": "第一件装备的冷却时间已清除。",
+        "reset": "第一个装备恢复到默认值。"
+      }
+    },
+    "debug": {
+      "written": "{what} 写入日志。",
+      "unblock": {
+        "fly": "首先关闭飞行器。",
+        "nothing": "没有什么可以阻挡驾驶。",
+        "done": "行驶畅通无阻。",
+        "fixed": "开车被堵住了。固定的。",
+        "failed": "无法解锁驾驶。"
+      }
+    },
+    "player": {
+      "missing": "V还没来。",
+      "notv": "仅当你扮演 V 时才有效。"
+    },
+    "teleport": {
+      "passenger": "你不能作为乘客传送。",
+      "scene": "在这个场景中你无法传送。",
+      "failed": "无法传送到那里。"
+    },
+    "pickup": {
+      "story": "剧情需要这样一个人。",
+      "occupied": "有人在那个里面。",
+      "companion": "你的同伴留在原地。",
+      "kid": "你不能接孩子。",
+      "vendor": "供应商留在原地。",
+      "ally": "那个人就在你身边。",
+      "held": "那个被别的东西抓住了。",
+      "strong": "那个太强了，拿不起来。"
     }
   },
   "vehicles": {
@@ -1027,6 +1322,10 @@
       "reset": {
         "label": "重置操作按键",
         "tip": "将按键恢复为 Shift、Alt 和 Ctrl。"
+      },
+      "cruise": {
+        "label": "定速巡航",
+        "tip": "驾驶时按下此按键即可保持当前速度。可设置为单键或组合键。"
       }
     },
     "mounted": {
@@ -1290,6 +1589,242 @@
       "paint": "CrystalCoat 晶彩车衣",
       "paintable": "支持",
       "notpaintable": "不支持"
+    },
+    "fly": {
+      "label": "载具飞行",
+      "tip": "让你驾驶的载具飞行。",
+      "enabled": {
+        "label": "载具飞行",
+        "tip": "关闭后降落。"
+      },
+      "handling": "操控性",
+      "topspeed": {
+        "label": "最高速度",
+        "tip": "在没有助推的情况下它飞得有多快。"
+      },
+      "boost": {
+        "label": "加速",
+        "tip": "加速时你能跑多快。"
+      },
+      "agility": {
+        "label": "操控性",
+        "tip": "它转动和倾斜的速度有多快。"
+      },
+      "autolevel": {
+        "label": "自动调平",
+        "tip": "当你松开棍子时就会直起身子。"
+      },
+      "hud": "平视显示器",
+      "gauge": {
+        "label": "飞行 HUD",
+        "tip": "显示你飞行时的速度和高度。",
+        "up": "上升 {height} 米"
+      },
+      "guide": {
+        "label": "控制 HUD",
+        "tip": "飞行时显示飞行按钮。"
+      },
+      "guideside": {
+        "label": "控制 HUD 位置",
+        "tip": "控制 HUD 位于屏幕的哪一侧。"
+      },
+      "sides": {
+        "right": "右",
+        "left": "左"
+      },
+      "buttons": "按钮",
+      "controls": {
+        "forward": {
+          "label": "前进",
+          "tip": "按住可向前飞行。"
+        },
+        "slowdown": {
+          "label": "慢下来",
+          "tip": "按住可减慢速度。"
+        },
+        "boost": {
+          "label": "加速",
+          "tip": "按住可飞得更快。"
+        },
+        "turnleft": {
+          "label": "左转",
+          "tip": "按住即可左转。"
+        },
+        "turnright": {
+          "label": "右转",
+          "tip": "按住即可右转。"
+        },
+        "up": {
+          "label": "向上",
+          "tip": "按住上升。"
+        },
+        "down": {
+          "label": "向下",
+          "tip": "按住即可丢弃。"
+        },
+        "nosedown": {
+          "label": "向下倾斜",
+          "tip": "按住以使鼻子向下。左摇杆也起作用。"
+        },
+        "noseup": {
+          "label": "向上倾斜",
+          "tip": "按住以抬起鼻子。左摇杆也起作用。"
+        },
+        "rollleft": {
+          "label": "向左滚动",
+          "tip": "按住可向左滚动。左摇杆也起作用。"
+        },
+        "rollright": {
+          "label": "向右滚动",
+          "tip": "按住可向右滚动。左摇杆也起作用。"
+        }
+      },
+      "stick": {
+        "label": "左摇杆：倾斜和滚动。",
+        "tip": "使用手柄时，左摇杆使载具倾斜并滚动。"
+      },
+      "resetcontrols": {
+        "label": "重置按钮",
+        "tip": "将所有飞行按键恢复为默认状态。"
+      },
+      "panel": {
+        "title": "载具飞行",
+        "modes": {
+          "hover": "悬停",
+          "flying": "飞行",
+          "boost": "加速",
+          "landing": "降落"
+        },
+        "rows": {
+          "forward": "前进 / 减速",
+          "turn": "转向",
+          "updown": "上/下",
+          "boost": "加速",
+          "tilt": "俯仰",
+          "roll": "翻滚"
+        },
+        "cells": {
+          "speed": "速度",
+          "height": "高度",
+          "climb": "爬升",
+          "heading": "朝向"
+        },
+        "height": "{height} 米",
+        "climb": "{value} 米/秒",
+        "compass": {
+          "n": "北",
+          "ne": "东北",
+          "e": "东",
+          "se": "东南",
+          "s": "南",
+          "sw": "西南",
+          "w": "西",
+          "nw": "西北"
+        }
+      }
+    },
+    "tyres": {
+      "label": "防弹轮胎",
+      "tip": "载具轮胎爆胎后会立即自我修复。"
+    },
+    "cruise": {
+      "label": "巡航控制",
+      "tip": "按下按钮即可保持速度。在“设置”中设置按钮。"
+    },
+    "eject": {
+      "label": "弹射座椅",
+      "tip": "将你从驾驶座上扔到高空。"
+    },
+    "ejectheight": {
+      "label": "顶出高度",
+      "tip": "弹射座椅将你抛向多高。"
+    },
+    "strip": {
+      "label": "拆车",
+      "tip": "撞掉你驾驶或瞄准的载具上的保险杠和其他松动部件。"
+    },
+    "car": {
+      "label": "载具控制",
+      "tip": "你所在的或上次生成的载具的车门、引擎、警报器和收音机。",
+      "open": {
+        "label": "打开所有门",
+        "tip": "打开载具的每一扇门。"
+      },
+      "close": {
+        "label": "关上所有门",
+        "tip": "还可以关闭行李箱和引擎盖。"
+      },
+      "fl": {
+        "label": "左前门",
+        "tip": "打开或关闭这扇门。"
+      },
+      "fr": {
+        "label": "右前门",
+        "tip": "打开或关闭这扇门。"
+      },
+      "bl": {
+        "label": "左后门",
+        "tip": "打开或关闭这扇门。"
+      },
+      "br": {
+        "label": "右后门",
+        "tip": "打开或关闭这扇门。"
+      },
+      "trunk": {
+        "label": "后备箱",
+        "tip": "打开或关闭行李箱。"
+      },
+      "hood": {
+        "label": "引擎盖",
+        "tip": "打开或关闭引擎盖。"
+      },
+      "windows": "车窗",
+      "windown": {
+        "label": "所有车窗均已关闭",
+        "tip": "摇下每扇车窗。"
+      },
+      "winup": {
+        "label": "所有车窗都打开",
+        "tip": "把每扇车窗都摇起来。"
+      },
+      "car": "载具",
+      "engine": {
+        "label": "引擎",
+        "tip": "关闭或重新打开引擎。"
+      },
+      "horn": {
+        "label": "鸣喇叭",
+        "tip": "号角响起。"
+      },
+      "siren": {
+        "label": "海妖",
+        "tip": "仅限警察和紧急载具。"
+      },
+      "sirens": {
+        "off": "关闭",
+        "lights": "灯",
+        "sound": "声音",
+        "both": "灯光和声音"
+      },
+      "dome": {
+        "label": "水晶圆顶",
+        "tip": "仅适用于配备此功能的载具，例如 Aerondight。"
+      },
+      "radio": "收音机",
+      "station": {
+        "label": "车站",
+        "tip": "更改载具的广播电台。"
+      },
+      "stations": {
+        "off": "关闭"
+      },
+      "state": {
+        "open": "打开",
+        "closed": "关闭",
+        "gone": "走了",
+        "on": "开",
+        "off": "关闭"
+      }
     }
   },
   "weapons": {
@@ -1332,6 +1867,78 @@
       "resetkeys": {
         "label": "重置操作按键",
         "tip": "将黑墙能力按键恢复为 B。"
+      },
+      "pickupdistance": {
+        "label": "接载距离",
+        "tip": "拾取枪在你面前可容纳物品的距离有多远。"
+      },
+      "blackwall": "黑墙",
+      "blackwallmode": {
+        "label": "黑墙模式",
+        "tip": "攻击你拍摄的人，或者看着某人然后按下按钮。"
+      },
+      "blackwallmodes": {
+        "shoot": "射击",
+        "look": "瞄准 + 按键"
+      },
+      "blackhole": {
+        "title": "黑洞",
+        "range": {
+          "label": "黑洞引力范围",
+          "tip": "黑洞能到达多远。"
+        },
+        "time": {
+          "label": "黑洞时间",
+          "tip": "每个黑洞保持开放的时间有多长。"
+        },
+        "end": {
+          "label": "黑洞尽头",
+          "tip": "当黑洞关闭时，一切都会发生什么。"
+        },
+        "ends": {
+          "blast": "爆炸",
+          "letgo": "释放"
+        },
+        "look": {
+          "label": "黑洞颜色",
+          "tip": "真实黑洞为橙色，枪械光束模式使用枪械光束的颜色。"
+        },
+        "looks": {
+          "real": "真实",
+          "gunbeam": "枪械光束"
+        }
+      },
+      "keepholding": {
+        "label": "继续持有",
+        "tip": "当你停止瞄准时，拾取枪仍会保持抓地力。"
+      },
+      "gunbeam": {
+        "label": "枪械光束",
+        "tip": "拾取、力和磁力枪效果的颜色。",
+        "styles": {
+          "theme": "菜单主题",
+          "blue": "蓝色",
+          "purple": "紫色",
+          "red": "红色",
+          "green": "绿色",
+          "gold": "黄金",
+          "off": "关闭"
+        }
+      },
+      "magnet": {
+        "title": "磁力枪",
+        "distance": {
+          "label": "磁铁距离",
+          "tip": "磁铁位于你前方多远的位置。"
+        },
+        "range": {
+          "label": "磁铁范围",
+          "tip": "事物被拉进多远的地方。"
+        },
+        "power": {
+          "label": "磁力爆炸电源",
+          "tip": "多么艰苦的射击才能摧毁一切。"
+        }
       }
     },
     "weaponitems": {
@@ -1685,7 +2292,11 @@
         "add": "添加",
         "addtip": "向背包添加物品。",
         "remove": "移除",
-        "removetip": "从背包移除物品。"
+        "removetip": "从背包移除物品。",
+        "drop": "丢弃",
+        "droptip": "制作一个新的并将其放在你的脚下。",
+        "dropmine": "丢弃地雷",
+        "dropminetip": "将你拥有的东西扔在你的脚下。"
       },
       "quantity": {
         "label": "数量",
@@ -1776,7 +2387,212 @@
         "wallowned": "储藏室展示墙武器",
         "outof": "{count} / {total}",
         "ownednote": "打开“已拥有武器”进行管理。"
+      },
+      "givetier": {
+        "label": "添加到阶级",
+        "tip": "你获得的级别。",
+        "listed": "如所列"
+      },
+      "nomods": {
+        "label": "空模组插槽",
+        "tip": "添加武器，无需某些附带的模组。"
+      },
+      "dropnote": {
+        "new": {
+          "label": "选择下面的武器来丢弃",
+          "tip": "丢弃一次只能使用一种武器。"
+        },
+        "mine": {
+          "label": "选择下面的武器来放下你的",
+          "tip": "“丢弃地雷”一次只能处理一件武器。"
+        }
+      },
+      "summary": {
+        "drop": "丢弃 {count} 件",
+        "dropmine": "丢弃地雷 {count} 件"
       }
+    },
+    "pickupgun": {
+      "label": "拾取枪",
+      "tip": "瞄准某物将其捡起，射击将其扔出。"
+    },
+    "tiers": {
+      "t0": "1 级",
+      "t1": "1+ 级",
+      "t2": "2 级",
+      "t3": "2+ 级",
+      "t4": "3 级",
+      "t5": "3级以上",
+      "t6": "4 级",
+      "t7": "4+ 级",
+      "t8": "5 级",
+      "t9": "5级以上",
+      "t10": "5++级"
+    },
+    "myweapons": {
+      "label": "我的武器",
+      "tip": "装备、丢弃、隐藏、升级或复制你拥有的武器。",
+      "show": {
+        "label": "显示",
+        "tip": "列表显示了你的哪些武器。",
+        "all": "全部",
+        "guns": "枪",
+        "melee": "近战",
+        "equipped": "已装备",
+        "notequipped": "未装备",
+        "iconic": "不朽的"
+      },
+      "sort": {
+        "label": "排序依据",
+        "tip": "列表的顺序。",
+        "name": "名称",
+        "tier": "等级",
+        "newest": "最新",
+        "dps": "输出功率",
+        "weight": "重量",
+        "value": "价值"
+      },
+      "loading": {
+        "label": "正在读取武器",
+        "tip": "列表很快就填满了。"
+      },
+      "none": {
+        "label": "没有符合筛选条件的武器",
+        "tip": "更改显示以查看更多武器。"
+      },
+      "count": "{count} 件武器",
+      "countone": "1 武器",
+      "row": {
+        "tip": "打开你能用它做的一切。"
+      },
+      "gone": {
+        "label": "你不再拥有这把武器了",
+        "tip": "它被丢弃、出售、藏匿或移走。"
+      },
+      "equip": {
+        "label": "装备到武器槽 {slot}",
+        "tip": "将其放入该武器槽中。",
+        "empty": "空",
+        "here": "这里"
+      },
+      "unequip": {
+        "label": "取消装备",
+        "tip": "将其从武器槽中取出。"
+      },
+      "manage": "管理",
+      "drop": {
+        "label": "丢弃",
+        "tip": "把它扔到你的脚边。"
+      },
+      "stash": {
+        "label": "移至储藏室",
+        "tip": "将其放在你的公寓储藏室或载具后备箱中，以距离较近的为准。"
+      },
+      "duplicate": {
+        "label": "复制",
+        "tip": "为你提供另一份具有相同级别和附件的产品。",
+        "questtip": "按住可复制该任务武器，但复制后无法移除。"
+      },
+      "sell": {
+        "label": "出售",
+        "tip": "长按以 {value} 欧元出售。",
+        "nothing": "它不值任何东西。"
+      },
+      "remove": {
+        "label": "删除",
+        "tip": "按住可将其删除。"
+      },
+      "tier": "等级",
+      "newtier": {
+        "label": "新等级",
+        "tip": "“设置阶级”会将武器调整为此阶级。"
+      },
+      "settier": {
+        "label": "设置等级",
+        "tip": "将此武器更改为新级别。"
+      },
+      "parts": "附件和模组",
+      "part": {
+        "takeoff": "起飞",
+        "tip": "将其取下并放入背包中。"
+      },
+      "noparts": {
+        "label": "没有安装任何东西",
+        "tip": "该武器没有可供起飞的附件或模组。"
+      },
+      "details": {
+        "title": "详情",
+        "tip": "该武器副本的统数量据。",
+        "damage": "单次伤害",
+        "dps": "输出功率",
+        "rate": "每秒攻击次数",
+        "count": "数量",
+        "weight": "重量",
+        "value": "价值",
+        "each": "每件 {value}",
+        "eddies": "{value} 欧元"
+      },
+      "mark": {
+        "slot": "武器槽 {slot}",
+        "left": "插槽 {slot} 左",
+        "equipped": "已装备",
+        "quest": "任务",
+        "iconic": "不朽的",
+        "iconictier": "不朽 {tier}"
+      },
+      "value": {
+        "weight": "{value} 重量",
+        "eddies": "{value} 欧元",
+        "dps": "{value} DPS"
+      },
+      "info": {
+        "weapon": "武器",
+        "status": "状态",
+        "tier": "等级",
+        "count": "数量",
+        "dps": "输出功率",
+        "weight": "重量",
+        "value": "价值",
+        "quest": "任务武器。它可以装备、复制和升级，但不能丢弃、隐藏、出售或移除。",
+        "note": "打开它可以装备、丢弃、隐藏、出售、复制或更改其等级。"
+      }
+    },
+    "specialweapons": "特殊武器",
+    "elementalrounds": {
+      "label": "元素弹药",
+      "tip": "每一次击中都会增加烧伤、休克、中毒或流血的效果。",
+      "types": {
+        "none": "无",
+        "burn": "烧伤",
+        "shock": "震惊",
+        "poison": "毒药",
+        "bleed": "出血",
+        "all": "所有四个"
+      }
+    },
+    "slowmogun": {
+      "label": "慢动作枪",
+      "tip": "这么长的时间里，点击率会让人们慢下来。"
+    },
+    "zerogun": {
+      "label": "零重力枪",
+      "tip": "热门歌曲让人们飘浮了这么久。"
+    },
+    "balloongun": {
+      "label": "气球枪",
+      "tip": "命中将气球绑在人身上，然后将他们带上天空。"
+    },
+    "homerun": {
+      "label": "本垒打",
+      "tip": "棒球棒击中发射人的力度如此之大。"
+    },
+    "blackhole": {
+      "label": "黑洞枪",
+      "tip": "射击打开一个黑洞，将附近的一切都吸进去。"
+    },
+    "magnetgun": {
+      "label": "磁力枪",
+      "tip": "目标是将附近的所有东西拉到一起，射击将其炸飞。"
     }
   },
   "items": {
@@ -1806,7 +2622,194 @@
     "owned": {
       "label": "我的物品栏",
       "tip": "查看、添加或移除已拥有的物品。",
-      "title": "已拥有物品"
+      "title": "已拥有物品",
+      "amount": {
+        "label": "金额",
+        "tip": "每次按下可移动多少堆。"
+      },
+      "amounts": {
+        "one": "一",
+        "ten": "十",
+        "all": "全部"
+      },
+      "tier": {
+        "label": "等级",
+        "tip": "仅显示该阶级的物品。"
+      },
+      "tierfilter": {
+        "any": "任意",
+        "iconic": "不朽的",
+        "tier5": "5 级",
+        "tier4": "4 级",
+        "tier3": "3 级",
+        "tier2": "2 级",
+        "tier1": "1 级"
+      },
+      "sort": {
+        "label": "排序依据",
+        "tip": "列表的顺序。"
+      },
+      "sorts": {
+        "name": "名称",
+        "tier": "等级",
+        "newest": "最新",
+        "count": "数量",
+        "weight": "重量",
+        "value": "价值"
+      },
+      "categories": "分类",
+      "groups": {
+        "weapons": {
+          "label": "武器",
+          "tip": "枪、刀片和其他你战斗用的东西。"
+        },
+        "consumables": {
+          "label": "耗材",
+          "tip": "食物、饮料、药品和增强剂。"
+        },
+        "grenades": {
+          "label": "手榴弹",
+          "tip": "你携带的每一颗手榴弹。"
+        },
+        "clothing": {
+          "label": "服装",
+          "tip": "每一件衣服。"
+        },
+        "cyberware": {
+          "label": "义体",
+          "tip": "植入物和义体碎片。"
+        },
+        "quickhacks": {
+          "label": "快速破解",
+          "tip": "你尚未安装的快速破解。"
+        },
+        "mods": {
+          "label": "模组和附件",
+          "tip": "瞄准镜、枪口、武器模组和服装模组。"
+        },
+        "crafting": {
+          "label": "制作和升级",
+          "tip": "制作组件和手榴弹零件。"
+        },
+        "junk": {
+          "label": "垃圾",
+          "tip": "垃圾和珠宝。"
+        },
+        "readables": {
+          "label": "可读物",
+          "tip": "分片和数据板。"
+        },
+        "misc": {
+          "label": "杂项",
+          "tip": "一切不适合其他地方的东西。"
+        }
+      },
+      "loading": {
+        "label": "正在读取物品",
+        "tip": "列表很快就会显示出来。"
+      },
+      "empty": {
+        "label": "这里什么都没有",
+        "tip": "这些过滤器什么也没有。"
+      },
+      "unavailable": "此处不可用",
+      "note": {
+        "mine": {
+          "label": "仅详细信息",
+          "tip": "在“我的物品”中设置“操作”，不仅仅只是查看。"
+        },
+        "stash": {
+          "label": "仅详细信息",
+          "tip": "在 V 的藏匿处设置要取出或移除的操作。"
+        },
+        "use": {
+          "label": "使用或装备",
+          "tip": "选择要使用或戴上的东西。"
+        }
+      },
+      "count": {
+        "one": "1 件",
+        "many": "{count} 件物品"
+      },
+      "rowtips": {
+        "details": "显示其详细信息。",
+        "use": "使用、戴上或脱下它。",
+        "drop": "把它扔到你的脚边。",
+        "remove": "删除它。",
+        "stash": "把它放进你的储藏处里。",
+        "sell": "将其出售为欧元。",
+        "takeout": "将其移至背包中。",
+        "unstash": "将其从你的储藏处中删除。"
+      },
+      "all": {
+        "drop": {
+          "label": "删除所有显示的内容",
+          "tip": "删除此列表中除装备、任务、不朽和最喜欢的物品之外的所有物品。按住确认。"
+        },
+        "remove": {
+          "label": "删除所有显示的内容",
+          "tip": "删除此列表中的所有内容，除了装备、任务、不朽和喜爱的物品之外。按住确认。"
+        },
+        "stash": {
+          "label": "全部移至储藏室",
+          "tip": "隐藏此列表中除装备、任务和喜爱的物品之外的所有物品。按住确认。"
+        },
+        "sell": {
+          "label": "出售所有显示的",
+          "tip": "出售此列表中的所有物品，除了装备、任务、不朽物品和喜爱的物品之外。按住确认。"
+        },
+        "takeout": {
+          "label": "取出所有显示的内容",
+          "tip": "将此列表中的所有内容移至你的背包中。按住确认。"
+        },
+        "unstash": {
+          "label": "删除所有显示的内容",
+          "tip": "删除此列表中除任务、不朽物品和喜爱的物品之外的所有内容。按住确认。"
+        },
+        "iconic": "不朽物品也随之消失。装备好、任务和最喜欢的留下来。按住确认。"
+      },
+      "tiers": {
+        "t0": "1 级",
+        "t1": "1+ 级",
+        "t2": "2 级",
+        "t3": "2+ 级",
+        "t4": "3 级",
+        "t5": "3级以上",
+        "t6": "4 级",
+        "t7": "4+ 级",
+        "t8": "5 级",
+        "t9": "5级以上",
+        "t10": "5++级"
+      },
+      "marks": {
+        "slot": "物品槽 {slot}",
+        "slotleft": "物品槽 {slot} 左侧",
+        "equipped": "已装备",
+        "quest": "任务",
+        "iconic": "不朽的",
+        "iconictier": "不朽 {tier}",
+        "weight": "{value} 重量",
+        "eddies": "{value} 欧元"
+      },
+      "shard": "碎片",
+      "info": {
+        "item": "物品",
+        "type": "类型",
+        "tier": "等级",
+        "damage": "单次伤害",
+        "dps": "输出功率",
+        "rate": "每秒攻击次数",
+        "count": "数量",
+        "weight": "重量",
+        "value": "价值",
+        "equipped": "已装备",
+        "quest": "任务物品",
+        "favourite": "收藏",
+        "yes": "是的",
+        "each": "每件 {value}",
+        "eddies": "{value} 欧元",
+        "eddieseach": "每件 {value} 欧元"
+      }
     },
     "recent": {
       "label": "最近使用",
@@ -1871,6 +2874,14 @@
       "removeall": {
         "label": "全部移除",
         "tip": "移除已拥有的全部数量。"
+      },
+      "drop": {
+        "label": "丢弃",
+        "tip": "制作新副本并将其放在你面前的地上。"
+      },
+      "dropmine": {
+        "label": "丢弃地雷",
+        "tip": "丢弃你已经携带的副本。"
       }
     },
     "quantity": {
@@ -1911,7 +2922,12 @@
       }
     },
     "row": {
-      "tip": "对此物品执行所选背包操作。"
+      "tip": "对此物品执行所选背包操作。",
+      "quest": "任务",
+      "questlocked": "任务物品保留在原处。",
+      "questadd": "按住即可添加。这是一个任务物品，因此之后无法将其删除。",
+      "questwear": "探索服装。你可以添加它，但添加后无法删除。",
+      "usedatonce": "一拿到手就用了，就无法收回。"
     },
     "none": {
       "label": "未找到物品",
@@ -2128,6 +3144,61 @@
       "yes": "是",
       "no": "否",
       "unlisted": "未列出"
+    },
+    "summary": {
+      "drop": "丢弃 {count} 件",
+      "dropmine": "丢弃地雷 {count} 件"
+    },
+    "dropnote": {
+      "label": "一次丢弃一件物品",
+      "tip": "选择下面的一个物品将其删除。无法堆叠的物品的新副本最多为 20 个。"
+    },
+    "mine": {
+      "label": "我的物品",
+      "tip": "使用、装备、丢弃、移除、藏匿或出售你携带的物品。",
+      "title": "我的物品",
+      "action": {
+        "label": "行动",
+        "tip": "选择一个物品会做什么。"
+      },
+      "jobs": {
+        "details": "仅详细信息",
+        "use": "使用或装备",
+        "drop": "丢弃",
+        "remove": "删除",
+        "stash": "移至储藏室",
+        "sell": "出售"
+      },
+      "hide": {
+        "label": "隐藏装备",
+        "tip": "忽略你所穿着或使用的物品。"
+      }
+    },
+    "stash": {
+      "label": "V 的储藏处",
+      "tip": "从你的储藏室中取出东西或将它们从任何地方放入。",
+      "title": "V 的储藏处",
+      "action": {
+        "label": "行动",
+        "tip": "选择一个物品会做什么。"
+      },
+      "jobs": {
+        "details": "仅详细信息",
+        "takeout": "外卖",
+        "unstash": "删除"
+      },
+      "putin": {
+        "label": "放入物品",
+        "tip": "打开“我的物品”，并将“操作”设置为“移至储藏处”。"
+      }
+    },
+    "dropamount": {
+      "label": "丢弃数量",
+      "tip": "“丢弃欧元”会在地面放置多少欧元。"
+    },
+    "dropeddies": {
+      "label": "下降欧元",
+      "tip": "把那么多你自己的钱放在地上。"
     }
   },
   "time": {
@@ -2203,6 +3274,44 @@
     "lapse": {
       "label": "时间快进",
       "tip": "以此速度持续推进时间。"
+    },
+    "midnight": {
+      "label": "午夜",
+      "tip": "将时钟拨快至凌晨 12 点。"
+    },
+    "dawn": {
+      "label": "黎明",
+      "tip": "将时钟拨快至凌晨 5 点。"
+    },
+    "sunrise": {
+      "label": "日出",
+      "tip": "将时钟拨快到早上 6 点。"
+    },
+    "goldenhour": {
+      "label": "黄金时段",
+      "tip": "将时钟拨快至下午 6 点。"
+    },
+    "sunset": {
+      "label": "日落",
+      "tip": "将时钟拨快至晚上 7 点。"
+    },
+    "skiphours": {
+      "label": "跳过时间",
+      "tip": "按 可跳过这么多小时。"
+    },
+    "worldspeed": "世界速度",
+    "slowmo": {
+      "label": "慢动作",
+      "tip": "让整个世界都慢了下来。"
+    },
+    "options": "选项",
+    "smooth": {
+      "label": "平滑的时间变化",
+      "tip": "时钟会滑动到新的时间，而不是跳跃。"
+    },
+    "glide": {
+      "label": "变更持续时间",
+      "tip": "平滑的时间变化大约需要多长时间。"
     }
   },
   "weather": {
@@ -2301,6 +3410,10 @@
       "sidejobs": {
         "label": "支线任务",
         "tip": "游戏后续会读取的支线任务结果。"
+      },
+      "arcade": {
+        "label": "街机",
+        "tip": "在街机游戏中获得第一名。"
       }
     },
     "custom": {
@@ -2328,7 +3441,12 @@
       "unread": "正在读取",
       "setto": "将游戏事实设为 {value}。",
       "note": "下次保存游戏时，会写入存档。",
-      "risky": "建议在相关任务完成后再修改。"
+      "risky": "建议在相关任务完成后再修改。",
+      "values": "游戏使用的价值观",
+      "countsup": "数量",
+      "clearall": "将它们全部清除。",
+      "onlyone": "标记此一项并清除其他项。",
+      "final": "游戏会立即发放奖励，并且无法收回。"
     },
     "items": {
       "judyromanceable": {
@@ -2700,6 +3818,126 @@
         "label": "日本街公寓",
         "tip": "将日本街公寓标记为已购买。",
         "info": "公寓与公寓网站会读取此值，跳过购买步骤。"
+      },
+      "endingpartner": {
+        "label": "结束伙伴",
+        "tip": "V 在结局时与谁在一起。此值也会开启对应关系，设为 None 则不会关闭关系。",
+        "info": "由结局前屋顶上的呼叫决定。尾声和结局板对此进行了检查。",
+        "values": {
+          "none": "无",
+          "judy": "朱迪",
+          "panam": "巴拿马",
+          "river": "河",
+          "kerry": "凯里"
+        }
+      },
+      "roguelover": {
+        "label": "约翰尼亲吻盗贼",
+        "tip": "请注意，约翰尼和罗格在载具影院接吻了。",
+        "info": "以《热恋》中载具影院的吻为背景。"
+      },
+      "jackiebody": {
+        "label": "杰基的身体",
+        "tip": "抢劫后杰基去了哪里。将其设置在英雄之前。",
+        "info": "剧情发生在《抢劫》之后的德拉曼。英雄在启动时会检查一次。",
+        "values": {
+          "notset": "未设置",
+          "vik": "维克",
+          "mama": "威尔斯妈妈",
+          "delamain": "德拉曼"
+        }
+      },
+      "fingersdead": {
+        "label": "手指死了",
+        "tip": "将手指标记为死亡。最好在追求之后改变。",
+        "info": "《新黎明渐逝》会读取此值，以确定骨灰安置所中的状态。"
+      },
+      "placidedead": {
+        "label": "普莱西德死亡",
+        "tip": "马克·普莱西德已死。最好在追求之后改变。",
+        "info": "剧情发生在普拉西德在《我行我素》中死去时。"
+      },
+      "odadead": {
+        "label": "尾田死了",
+        "tip": "马克·奥达已死。最好在追求之后改变。",
+        "info": "结局检验了这一点。"
+      },
+      "weylanddead": {
+        "label": "韦兰死了",
+        "tip": "马克·韦兰已死。最好在追求之后改变。",
+        "info": "《新黎明渐逝》会读取此值，以确定骨灰安置所中的状态。"
+      },
+      "sauldead": {
+        "label": "扫罗死了",
+        "tip": "标记扫罗已死。最好在追求之后改变。",
+        "info": "结局板会检查这一点。"
+      },
+      "hiromidead": {
+        "label": "弘美死了",
+        "tip": "将弘美标记为已死。最好在追求之后改变。",
+        "info": "《新黎明渐逝》会读取此值，以确定骨灰安置所中的状态。"
+      },
+      "rubydead": {
+        "label": "红宝石死了",
+        "tip": "将 Ruby 标记为死亡。最好在追求之后改变。",
+        "info": "《新黎明渐逝》会读取此值，以确定骨灰安置所中的状态。"
+      },
+      "joshuakilled": {
+        "label": "约书亚被杀",
+        "tip": "标记约书亚被杀。最好在追求之后改变。",
+        "info": "有一盏永不熄灭的灯。"
+      },
+      "buckdead": {
+        "label": "巴克死了",
+        "tip": "马克巴克已经死了。最好在击败小子之后改变。",
+        "info": "以巴克在《击败小子》中的战斗为背景。"
+      },
+      "rhinodead": {
+        "label": "犀牛死了",
+        "tip": "将犀牛标记为死亡。最好在击败小子之后改变。",
+        "info": "在《街头小子》任务线的犀牛战中设置。"
+      },
+      "studdead": {
+        "label": "种马死亡",
+        "tip": "标记斯塔德已死。最好在燃烧欲望之后改变。",
+        "info": "在“燃烧的欲望”中设置并检查。"
+      },
+      "shankkilled": {
+        "label": "小腿被杀",
+        "tip": "马克·尚克被杀。最好在《年少轻狂》之后改变。",
+        "info": "《茫然与困惑》之后的消息和后续内容会检查这一点。"
+      },
+      "jagokilled": {
+        "label": "杰戈被杀",
+        "tip": "标记贾戈被杀。最好在运行这个城镇后改变。",
+        "info": "运行这个城镇及其城市场景验证了这一点。"
+      },
+      "bennetkilled": {
+        "label": "班尼特被杀",
+        "tip": "马克·班纳特被杀。最好在运行这个城镇后改变。",
+        "info": "运行这个城镇及其城市场景验证了这一点。"
+      },
+      "breedead": {
+        "label": "布莉死了",
+        "tip": "马克·布里死了。双方射门后最好改变。",
+        "info": "当双方射击结束时设置。它的结局场景验证了这一点。"
+      },
+      "dantekilled": {
+        "label": "但丁被杀",
+        "tip": "标记但丁已被杀。双方射门后最好改变。",
+        "info": "位于《双方射击》中的沙坑中。"
+      },
+      "traumadrama": {
+        "label": "赢得创伤剧",
+        "tip": "把你放在第一位。按照你收到的消息即可赢得玩具。",
+        "info": "在排行榜上取得第一名。游戏会发送制造商消息和 XP，最后通过任务链把玩具送到 V 的公寓。",
+        "name": "创伤剧"
+      },
+      "roachrace": {
+        "label": "赢得蟑螂比赛",
+        "tip": "把你放在第一位。奖品在 V 的巨型公寓里。",
+        "info": "在排行榜上取得第一名。游戏会发放约 6,000 欧元、XP、一套服装和物品，这些奖励会留在 V 公寓的箱子里。",
+        "name": "蟑螂赛跑"
       }
     },
     "all": {
@@ -3602,7 +4840,12 @@
     },
     "notes": {
       "savehere": "以自动编号名称保存当前站立的位置。",
-      "addeddies": "添加“物品”页面设定数量的欧元。"
+      "addeddies": "添加“物品”页面设定数量的欧元。",
+      "dropeddies": "放下“物品”页面上设置的欧元数量。"
+    },
+    "enabled": {
+      "label": "热键打开",
+      "tip": "打开或关闭每个热键而不清除它们。"
     }
   },
   "bindpopup": {
@@ -3707,6 +4950,10 @@
     "resetcontrols": {
       "label": "重置操作按键",
       "tip": "将全部穿墙飞行操作按键恢复为默认值。"
+    },
+    "keepweapon": {
+      "label": "远离武器",
+      "tip": "飞行时将武器握在手中。"
     }
   },
   "self": {
@@ -3803,6 +5050,10 @@
     "lowtrace": {
       "label": "降低追踪速度",
       "tip": "敌方黑客追踪你所需的时间提高至十倍。"
+    },
+    "johnnyarm": {
+      "label": "约翰尼的手臂",
+      "tip": "给予 V 约翰尼的银色左臂。在取下训练器之前将其关闭。"
     }
   },
   "modifiers": {
@@ -3937,6 +5188,19 @@
     "allresistances": {
       "label": "全部抗性",
       "tip": "降低元素、爆炸、近战与持续伤害。"
+    },
+    "breach": "违反协议",
+    "breachtimer": {
+      "label": "违规定时器",
+      "tip": "更多的时间来突破。计时器等待你的第一个选择。"
+    },
+    "breachbuffer": {
+      "label": "更大的缓冲区",
+      "tip": "额外的缓冲槽供你选择。"
+    },
+    "breachshort": {
+      "label": "短守护进程",
+      "tip": "每个守护进程只需要 2 个代码。"
     }
   },
   "settings": {
@@ -4100,6 +5364,14 @@
     "effects": {
       "label": "修改器效果",
       "tip": "修改器当前应用的全部效果。"
+    },
+    "debug": {
+      "label": "调试",
+      "tip": "将报告写入日志并修复无法行驶的载具。"
+    },
+    "welcome": {
+      "label": "如何使用",
+      "tip": "再次显示欢迎和控制。"
     }
   },
   "theme": {
@@ -4116,7 +5388,13 @@
     "edited": "已修改",
     "groups": {
       "season1": "边缘行者",
-      "season2": "边缘行者 2"
+      "season2": "边缘行者 2",
+      "nightcity": "夜之城",
+      "schemes": "配色方案",
+      "gems": "宝石和金属",
+      "nature": "自然与心情",
+      "food": "食物和饮料",
+      "plain": "平原"
     },
     "accent": {
       "label": "强调色",
@@ -4153,6 +5431,49 @@
     "reset": {
       "label": "重置颜色",
       "tip": "恢复主题原有的颜色。"
+    },
+    "effect": {
+      "label": "菜单效果",
+      "tip": "使菜单在打开时出现脉冲、闪烁或故障。"
+    },
+    "effects": {
+      "none": {
+        "label": "无",
+        "tip": "没有效果。"
+      },
+      "pulse": {
+        "label": "脉冲",
+        "tip": "点缀色和边框慢慢呼吸。"
+      },
+      "flicker": {
+        "label": "霓虹灯闪烁",
+        "tip": "点缀色像霓虹灯一样时不时闪烁。"
+      },
+      "glitch": {
+        "label": "故障",
+        "tip": "颜色会交换，菜单会时不时地跳跃一下。"
+      }
+    },
+    "rgb": "RGB 淡入淡出",
+    "rgbaccent": {
+      "label": "RGB 强调",
+      "tip": "突出显示和Switch循环显示每种颜色。"
+    },
+    "rgbbackground": {
+      "label": "RGB 背景",
+      "tip": "背景循环显示每种颜色。"
+    },
+    "rgbtext": {
+      "label": "RGB 文本",
+      "tip": "文字呈现出浅彩虹色。"
+    },
+    "rgbborder": {
+      "label": "RGB 边框",
+      "tip": "边框和分隔线在每种颜色中循环。"
+    },
+    "rgbcycle": {
+      "label": "RGB 循环时间",
+      "tip": "绕色轮一周需要多长时间。"
     }
   },
   "themes": {
@@ -4227,6 +5548,414 @@
     "roman": {
       "label": "罗曼",
       "tip": "磁带黑底色，搭配他的绿眼睛与金发。"
+    },
+    "vanilla": {
+      "label": "香草",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "netwatch": {
+      "label": "网监",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "traumateam": {
+      "label": "创伤小组",
+      "tip": "黑色带有白色点缀色。"
+    },
+    "biotechnica": {
+      "label": "生物技术",
+      "tip": "绿黑色，带有绿色点缀。"
+    },
+    "zetatech": {
+      "label": "泽塔泰克",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "petrochem": {
+      "label": "石化",
+      "tip": "温暖的黑色带有琥珀色的色调。"
+    },
+    "nightcorp": {
+      "label": "夜氏公司",
+      "tip": "紫黑色带有紫罗兰色。"
+    },
+    "kiwi": {
+      "label": "猕猴桃",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "dracula": {
+      "label": "德古拉",
+      "tip": "紫黑色带有薰衣草色。"
+    },
+    "nord": {
+      "label": "诺德",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "solarized": {
+      "label": "Solarized",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "monokai": {
+      "label": "Monokai",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "tokyonight": {
+      "label": "东京之夜",
+      "tip": "蓝黑色，带有长春花色。"
+    },
+    "catppuccin": {
+      "label": "卡普布辛",
+      "tip": "黑色带有薰衣草色。"
+    },
+    "synthwave": {
+      "label": "合成波",
+      "tip": "梅子黑色带有兰花色调。"
+    },
+    "onedark": {
+      "label": "One Dark",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "rosepine": {
+      "label": "玫瑰松",
+      "tip": "黑色带有桃色点缀色。"
+    },
+    "everforest": {
+      "label": "永福森林",
+      "tip": "黑色带有奶油色。"
+    },
+    "kanagawa": {
+      "label": "神奈川",
+      "tip": "黑色带有长春花色。"
+    },
+    "nightowl": {
+      "label": "夜猫子",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "cobalt2": {
+      "label": "钴2",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "palenight": {
+      "label": "苍夜",
+      "tip": "紫黑色，带有长春花色。"
+    },
+    "ayu": {
+      "label": "香鱼",
+      "tip": "温暖的黑色带有珊瑚色的色彩。"
+    },
+    "outrun": {
+      "label": "超越",
+      "tip": "梅子黑色带有洋红色调。"
+    },
+    "vaporwave": {
+      "label": "蒸汽波",
+      "tip": "梅子黑色带有粉色点缀。"
+    },
+    "miamivice": {
+      "label": "迈阿密风云",
+      "tip": "青色黑色带有绿松石色。"
+    },
+    "material": {
+      "label": "材质",
+      "tip": "青色黑色带有绿松石色。"
+    },
+    "githubdark": {
+      "label": "GitHub 黑暗",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "oceanicnext": {
+      "label": "海洋下一步",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "tomorrownight": {
+      "label": "明晚",
+      "tip": "蓝黑色，带有长春花色。"
+    },
+    "shadesofpurple": {
+      "label": "紫色色调",
+      "tip": "紫黑色带有紫罗兰色。"
+    },
+    "horizon": {
+      "label": "地平线",
+      "tip": "红黑色带有鲑鱼色。"
+    },
+    "iceberg": {
+      "label": "冰山",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "zenburn": {
+      "label": "曾伯恩",
+      "tip": "黑色带有奶油色。"
+    },
+    "ruby": {
+      "label": "红宝石",
+      "tip": "红黑色，带有红色点缀。"
+    },
+    "emerald": {
+      "label": "翠",
+      "tip": "绿黑色，带有祖母绿色调。"
+    },
+    "sapphire": {
+      "label": "蓝宝石",
+      "tip": "蓝黑色带有蓝色调。"
+    },
+    "amethyst": {
+      "label": "紫水晶",
+      "tip": "紫黑色，带有紫色点缀。"
+    },
+    "gold": {
+      "label": "黄金",
+      "tip": "温暖的黑色带有金色的点缀。"
+    },
+    "silver": {
+      "label": "银牌",
+      "tip": "黑色带有白色点缀色。"
+    },
+    "copper": {
+      "label": "铜",
+      "tip": "红黑色带有珊瑚色。"
+    },
+    "rosegold": {
+      "label": "玫瑰金",
+      "tip": "红黑色带有桃色点缀色。"
+    },
+    "jade": {
+      "label": "玉",
+      "tip": "绿黑色带有薄荷味。"
+    },
+    "turquoise": {
+      "label": "绿松石",
+      "tip": "青色黑色带有绿松石色。"
+    },
+    "pearl": {
+      "label": "珍珠",
+      "tip": "黑色带有奶油色。"
+    },
+    "onyx": {
+      "label": "玛瑙",
+      "tip": "黑色带有银色点缀。"
+    },
+    "topaz": {
+      "label": "黄玉",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "garnet": {
+      "label": "石榴石",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "opal": {
+      "label": "蛋白石",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "obsidian": {
+      "label": "黑曜石",
+      "tip": "黑色带有灰色点缀色。"
+    },
+    "sunset": {
+      "label": "日落",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "ocean": {
+      "label": "海洋",
+      "tip": "青色黑色带有绿松石色。"
+    },
+    "forest": {
+      "label": "森林",
+      "tip": "绿黑色，带有绿色点缀。"
+    },
+    "lava": {
+      "label": "熔岩",
+      "tip": "红黑色，带有红色点缀。"
+    },
+    "arctic": {
+      "label": "北极",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "sakura": {
+      "label": "樱花",
+      "tip": "黑色带有粉色点缀。"
+    },
+    "toxic": {
+      "label": "有毒",
+      "tip": "绿黑色，带有绿色点缀。"
+    },
+    "royal": {
+      "label": "皇家",
+      "tip": "紫黑色带有紫罗兰色。"
+    },
+    "bloodmoon": {
+      "label": "血月",
+      "tip": "红黑色，带有红色点缀。"
+    },
+    "midnight": {
+      "label": "午夜",
+      "tip": "蓝黑色带有紫罗兰色。"
+    },
+    "halloween": {
+      "label": "万圣节",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "holiday": {
+      "label": "假期",
+      "tip": "红黑色，带有红色点缀。"
+    },
+    "mint": {
+      "label": "薄荷",
+      "tip": "绿黑色带有薄荷味。"
+    },
+    "peach": {
+      "label": "桃子",
+      "tip": "红黑色带有桃色点缀色。"
+    },
+    "lavender": {
+      "label": "薰衣草",
+      "tip": "黑色带有薰衣草色。"
+    },
+    "neongreen": {
+      "label": "霓虹绿",
+      "tip": "绿黑色，带有霓虹绿点缀。"
+    },
+    "cherry": {
+      "label": "樱桃",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "deepsea": {
+      "label": "深海",
+      "tip": "蓝黑色带有天蓝色调。"
+    },
+    "electric": {
+      "label": "电动",
+      "tip": "橄榄黑色带有黄色点缀。"
+    },
+    "hacker": {
+      "label": "黑客",
+      "tip": "绿黑色，带有霓虹绿点缀。"
+    },
+    "autumn": {
+      "label": "秋天",
+      "tip": "温暖的黑色带有珊瑚色的色彩。"
+    },
+    "spring": {
+      "label": "春天",
+      "tip": "绿黑色带有薄荷味。"
+    },
+    "summer": {
+      "label": "夏季",
+      "tip": "青色黑色带有天蓝色调。"
+    },
+    "winter": {
+      "label": "冬天",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "aurora": {
+      "label": "极光",
+      "tip": "绿黑色，带有祖母绿色调。"
+    },
+    "storm": {
+      "label": "风暴",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "rain": {
+      "label": "雨",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "desert": {
+      "label": "沙漠",
+      "tip": "暖黑色带有沙色。"
+    },
+    "canyon": {
+      "label": "峡谷",
+      "tip": "红黑色带有珊瑚色。"
+    },
+    "jungle": {
+      "label": "丛林",
+      "tip": "绿黑色，带有绿色点缀。"
+    },
+    "tropical": {
+      "label": "热带",
+      "tip": "青色黑色带有绿松石色。"
+    },
+    "coralreef": {
+      "label": "珊瑚礁",
+      "tip": "红黑色带有珊瑚色。"
+    },
+    "moonlight": {
+      "label": "月光",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "dawn": {
+      "label": "黎明",
+      "tip": "温暖的黑色带有桃色的色调。"
+    },
+    "twilight": {
+      "label": "暮光之城",
+      "tip": "紫黑色，带有长春花色。"
+    },
+    "starlight": {
+      "label": "星光",
+      "tip": "黑色带有冰蓝色调。"
+    },
+    "coffee": {
+      "label": "咖啡",
+      "tip": "温暖的黑色带有桃色的色调。"
+    },
+    "matcha": {
+      "label": "抹茶",
+      "tip": "绿黑色，带有石灰色调。"
+    },
+    "chocolate": {
+      "label": "巧克力",
+      "tip": "红黑色带有珊瑚色。"
+    },
+    "wine": {
+      "label": "酒",
+      "tip": "红黑色，带玫瑰色。"
+    },
+    "lemon": {
+      "label": "柠檬",
+      "tip": "橄榄黑色带有黄色点缀。"
+    },
+    "berry": {
+      "label": "浆果",
+      "tip": "梅子黑色带有亮粉色的点缀。"
+    },
+    "grape": {
+      "label": "葡萄",
+      "tip": "紫黑色，带有兰花气息。"
+    },
+    "honey": {
+      "label": "蜂蜜",
+      "tip": "温暖的黑色带有金色的点缀。"
+    },
+    "bubblegum": {
+      "label": "泡泡糖",
+      "tip": "梅子黑色带有粉色点缀。"
+    },
+    "cottoncandy": {
+      "label": "棉花糖",
+      "tip": "黑色带有粉色点缀。"
+    },
+    "whiteout": {
+      "label": "白色",
+      "tip": "黑色带有白色点缀色。"
+    },
+    "blackout": {
+      "label": "停电",
+      "tip": "黑色带有灰色点缀色。"
+    },
+    "amber": {
+      "label": "琥珀色",
+      "tip": "温暖的黑色带有橙色的点缀。"
+    },
+    "matrix": {
+      "label": "矩阵",
+      "tip": "绿黑色，带有霓虹绿点缀。"
+    },
+    "ice": {
+      "label": "冰",
+      "tip": "蓝黑色带有天蓝色调。"
     }
   },
   "layout": {
@@ -4318,6 +6047,37 @@
         "label": "轨道条",
         "tip": "位于行底部的细条。"
       }
+    },
+    "buttonicons": {
+      "label": "按钮图标",
+      "tip": "菜单显示哪个控制器的按钮。"
+    },
+    "icons": {
+      "auto": {
+        "label": "载具",
+        "tip": "遵循你正在使用的控制器。"
+      },
+      "xbox": {
+        "label": "Xbox",
+        "tip": "始终显示 Xbox 按钮。"
+      },
+      "playstation": {
+        "label": "PlayStation",
+        "tip": "始终显示 PlayStation 按钮。"
+      },
+      "switch": {
+        "label": "Switch",
+        "tip": "始终显示切换按钮。"
+      }
+    },
+    "motion": "运动",
+    "animations": {
+      "label": "动画",
+      "tip": "平滑突出显示、页面滑动、Switch、滑块和淡入淡出。"
+    },
+    "typewriter": {
+      "label": "打字机文本",
+      "tip": "面包屑、提示和通知会自行输入。"
     }
   },
   "navigation": {
@@ -22122,5 +23882,2144 @@
       "source": "{1} ({2})",
       "target": "{1}（{2}）"
     }
-  ]
+  ],
+  "misc": {
+    "esp": {
+      "label": "ESP",
+      "tip": "透过墙壁看到人、战利品和载具。",
+      "title": "ESP",
+      "people": {
+        "label": "显示人物",
+        "tip": "去多远的地方找人。",
+        "title": "ESP人",
+        "who": {
+          "label": "谁",
+          "tip": "哪些人会被贴上标签。"
+        },
+        "whos": {
+          "fighting": "与你战斗",
+          "enemies": "所有敌人",
+          "everyone": "大家"
+        },
+        "most": {
+          "label": "一次最多",
+          "tip": "首先显示最接近的。"
+        },
+        "outline": {
+          "label": "轮廓",
+          "tip": "透过墙壁显示人物、摄像机和无人机。"
+        },
+        "frame": {
+          "label": "人体框",
+          "tip": "在身体周围画一个框架。"
+        },
+        "frames": {
+          "off": "关闭",
+          "corners": "角球",
+          "box": "整箱"
+        },
+        "line": {
+          "label": "给他们打电话",
+          "tip": "从屏幕底部绘制一条线。"
+        },
+        "edge": {
+          "label": "边缘标记",
+          "tip": "指向屏幕外与你战斗的人。"
+        },
+        "section": "标签",
+        "labels": {
+          "label": "标签",
+          "tip": "在每个目标上方显示一个标签。"
+        },
+        "name": {
+          "label": "名称",
+          "tip": "显示他们的名字。"
+        },
+        "level": {
+          "label": "等级与威胁",
+          "tip": "展示了他们的水平以及他们的坚韧程度。"
+        },
+        "health": {
+          "label": "生命值",
+          "tip": "显示生命值栏。"
+        },
+        "weapon": {
+          "label": "武器",
+          "tip": "展示了他们手中的枪。"
+        },
+        "state": {
+          "label": "状态",
+          "tip": "警报、战斗、黑客攻击或重新加载。"
+        }
+      },
+      "peopleoptions": {
+        "label": "人员选项",
+        "tip": "你看到了谁以及他们的标签上写着什么。"
+      },
+      "devices": {
+        "label": "展示相机和无人机",
+        "tip": "相机、炮塔、地雷和无人机。"
+      },
+      "items": {
+        "label": "显示物品",
+        "tip": "地上、容器内和尸体上的战利品。",
+        "title": "ESP 物品",
+        "rarity": {
+          "label": "最低稀有度",
+          "tip": "下面隐藏战利品。任务物品总是显示。"
+        },
+        "rarities": {
+          "any": "任意",
+          "uncommon": "不常见",
+          "rare": "稀有",
+          "epic": "史诗",
+          "legendary": "传奇"
+        },
+        "iconic": {
+          "label": "仅不朽的",
+          "tip": "只显示不朽战利品。"
+        },
+        "hidescanned": {
+          "label": "隐藏扫描的垃圾",
+          "tip": "隐藏你已经扫描过的常见战利品。"
+        },
+        "most": {
+          "label": "一次最多",
+          "tip": "首先显示最近的战利品。"
+        },
+        "outline": {
+          "label": "轮廓",
+          "tip": "透过墙壁显示战利品、载具和任务目标。"
+        },
+        "labels": {
+          "label": "标签",
+          "tip": "在战利品、载具和任务目标上方显示标签。"
+        },
+        "type": {
+          "label": "类型及损坏",
+          "tip": "显示物品类型和武器伤害。"
+        },
+        "kinds": "种类",
+        "weapons": {
+          "label": "武器和模组",
+          "tip": "枪、刀片和武器模组。"
+        },
+        "wear": {
+          "label": "衣服和义体",
+          "tip": "快速破解也在这里。"
+        },
+        "use": {
+          "label": "消耗品和手榴弹",
+          "tip": "食物、饮料、治疗物品和手榴弹。"
+        },
+        "junk": {
+          "label": "金钱与垃圾",
+          "tip": "珠宝也在这里。"
+        },
+        "craft": {
+          "label": "制作",
+          "tip": "制作零件和规格。"
+        },
+        "shards": {
+          "label": "碎片和任务物品",
+          "tip": "技能书和钥匙卡也在这里。"
+        }
+      },
+      "itemoptions": {
+        "label": "物品选项",
+        "tip": "选择你关心的战利品。"
+      },
+      "props": {
+        "label": "展示世界道具",
+        "tip": "门、电脑、爆炸物、自动售货机等等。",
+        "title": "ESP 道具",
+        "most": {
+          "label": "一次最多",
+          "tip": "首先显示最接近的。"
+        },
+        "outline": {
+          "label": "轮廓",
+          "tip": "透过墙壁展示世界道具。"
+        },
+        "labels": {
+          "label": "标签",
+          "tip": "在每个道具上方显示一个标签。"
+        },
+        "state": {
+          "label": "状态",
+          "tip": "锁定、打开、已入侵、关闭或爆炸。"
+        },
+        "kinds": "种类",
+        "doors": {
+          "label": "门和大门",
+          "tip": "显示门和大门。"
+        },
+        "screens": {
+          "label": "计算机和交换机",
+          "tip": "保险丝盒和发电机也在这里。"
+        },
+        "access": {
+          "label": "接入点",
+          "tip": "显示接入点。"
+        },
+        "boom": {
+          "label": "爆炸物",
+          "tip": "凡是能爆炸的东西。"
+        },
+        "noise": {
+          "label": "干扰",
+          "tip": "电视、收音机、扬声器、风扇等。"
+        },
+        "vending": {
+          "label": "自动售货点和投递点",
+          "tip": "街机也在这里。"
+        },
+        "travel": {
+          "label": "快速出行和电梯",
+          "tip": "梯子也在这里。"
+        },
+        "stash": {
+          "label": "藏匿处和隐藏点",
+          "tip": "还有衣柜和隐藏尸体的地方。"
+        },
+        "boxes": {
+          "label": "集装箱",
+          "tip": "仅在“显示物品”关闭时使用。"
+        },
+        "clues": {
+          "label": "要扫描的东西",
+          "tip": "你还没有扫描的线索。"
+        },
+        "rest": {
+          "label": "其他一切",
+          "tip": "灯、广告牌、警报器和可移动物体。"
+        },
+        "notes": {
+          "open": "打开",
+          "sealed": "密封的",
+          "nopower": "没有电源",
+          "closed": "关闭",
+          "locked": "锁定",
+          "lockedmoney": "锁定，要花钱",
+          "lockedskill": "锁定，需要技能",
+          "lockedcode": "已锁定，需要密码",
+          "lockedkeycard": "已锁，需要钥匙卡",
+          "explosive": "爆炸物",
+          "hacked": "已入侵",
+          "distracting": "分散注意力",
+          "soldout": "已售完",
+          "needsskill": "需要技能",
+          "off": "关闭",
+          "stealing": "偷窃"
+        }
+      },
+      "propoptions": {
+        "label": "道具选项",
+        "tip": "选择你关心的道具。"
+      },
+      "cars": {
+        "label": "展示载具",
+        "tip": "你附近的载具和自行车。"
+      },
+      "quests": {
+        "label": "显示任务目标",
+        "tip": "任何标记为任务的东西。"
+      },
+      "look": {
+        "label": "标签外观",
+        "tip": "文本大小、背景以及标签何时隐藏。",
+        "title": "ESP标签",
+        "size": {
+          "label": "文字大小",
+          "tip": "标签文字有多大。"
+        },
+        "background": {
+          "label": "背景",
+          "tip": "在每个标签后面放一个黑盒子。"
+        },
+        "theme": {
+          "label": "菜单主题颜色",
+          "tip": "敌人和朋友都采用菜单的颜色。"
+        },
+        "distance": {
+          "label": "显示距离",
+          "tip": "显示每个目标的距离有多远。"
+        },
+        "fade": {
+          "label": "随距离而淡出",
+          "tip": "距离较远的标签颜色较暗。"
+        },
+        "hide": {
+          "label": "隐藏标签",
+          "tip": "执行此操作时隐藏每个标签。"
+        },
+        "hides": {
+          "never": "从来没有",
+          "scanning": "扫描时",
+          "aiming": "瞄准时",
+          "both": "扫描或瞄准"
+        }
+      },
+      "showing": {
+        "label": "正在展示",
+        "tip": "ESP 现在屏幕上显示的内容。",
+        "nothing": "什么都没有",
+        "people": "{count} 名人物",
+        "devices": "{count} 个设备",
+        "items": "{count} 件物品",
+        "props": "{count} 个物件",
+        "other": "其他 {count} 个"
+      },
+      "reset": {
+        "label": "复位ESP",
+        "tip": "将每个 ESP 选项恢复正常。",
+        "title": "重置",
+        "done": "ESP恢复正常。"
+      },
+      "units": {
+        "metres": "{count} 米",
+        "km": "{count} 千米"
+      },
+      "loot": {
+        "plus": "+ {name}",
+        "plusmore": "+ {name}，另有 {count} 件",
+        "dps": "{count} DPS"
+      },
+      "threat": {
+        "level": "等级 {count}",
+        "weak": "弱",
+        "tough": "坚韧",
+        "officer": "军官",
+        "elite": "精英",
+        "boss": "老板",
+        "maxtac": "麦克斯塔克"
+      },
+      "states": {
+        "hacked": "已入侵",
+        "reloading": "重新装弹",
+        "fightingyou": "与你战斗",
+        "fighting": "战斗",
+        "alerted": "已发出警报",
+        "scared": "害怕"
+      },
+      "words": {
+        "item": "物品",
+        "camera": "相机",
+        "turret": "炮塔",
+        "mine": "我的",
+        "vehicle": "载具",
+        "yours": "你的",
+        "questtarget": "任务目标",
+        "door": "门",
+        "computer": "电脑",
+        "accesspoint": "接入点",
+        "explosive": "爆炸物",
+        "distraction": "分散注意力",
+        "vending": "自动售货机",
+        "fasttravel": "快速旅行",
+        "stash": "藏匿",
+        "container": "集装箱",
+        "clue": "线索",
+        "object": "对象",
+        "ladder": "梯子",
+        "elevator": "电梯",
+        "timetable": "地铁时刻表",
+        "arcade": "街机",
+        "droppoint": "落点",
+        "wardrobe": "衣柜",
+        "bodyspot": "身体隐藏点",
+        "locker": "储物柜",
+        "fusebox": "保险丝盒",
+        "switch": "Switch",
+        "window": "车窗",
+        "chair": "网络奔跑者椅",
+        "tv": "电视",
+        "radio": "收音机",
+        "jukebox": "点唱机",
+        "speaker": "扬声器",
+        "intercom": "对讲机",
+        "movable": "可移动物体",
+        "alarm": "报警",
+        "gate": "扫描门",
+        "billboard": "广告牌",
+        "toilet": "厕所"
+      }
+    },
+    "hud": {
+      "label": "平视显示器",
+      "tip": "重新着色 HUD 和菜单，并移动、调整大小或隐藏 HUD 部分。",
+      "theme": {
+        "label": "主题",
+        "tip": "重新配色 HUD 和所有菜单。按左、右键切换分组。"
+      },
+      "themes": {
+        "none": "游戏决定",
+        "johnny": "约翰尼",
+        "possessed": "着魔了",
+        "kurt": "库尔特·汉森",
+        "imprint": "印记",
+        "yaibaproxy": "矢巴代理",
+        "alternativecolor": "替代颜色",
+        "slot1": "定制1",
+        "slot2": "定制2",
+        "slot3": "定制3",
+        "easyhud2": "夜之城",
+        "easyhud3": "荒坂",
+        "easyhud4": "军用科技",
+        "easyhud5": "康涛",
+        "easyhud6": "来世",
+        "easyhud7": "网络行者",
+        "easyhud8": "荒地",
+        "easyhud9": "科波",
+        "easyhud43": "网监",
+        "easyhud44": "创伤小组",
+        "easyhud45": "生物技术",
+        "easyhud46": "泽塔泰克",
+        "easyhud47": "石化",
+        "easyhud48": "夜氏公司",
+        "easyhud10": "大卫",
+        "easyhud11": "露西",
+        "easyhud12": "丽贝卡",
+        "easyhud13": "猕猴桃",
+        "easyhud14": "罗马",
+        "easyhud15": "塔利亚",
+        "easyhud16": "D",
+        "easyhud17": "金斯利",
+        "easyhud18": "德古拉",
+        "easyhud19": "诺德",
+        "easyhud20": "Gruvbox",
+        "easyhud21": "Solarized",
+        "easyhud22": "Monokai",
+        "easyhud23": "东京之夜",
+        "easyhud24": "卡普布辛",
+        "easyhud25": "合成波",
+        "easyhud62": "One Dark",
+        "easyhud63": "玫瑰松",
+        "easyhud64": "永福森林",
+        "easyhud65": "神奈川",
+        "easyhud66": "夜猫子",
+        "easyhud67": "钴2",
+        "easyhud68": "苍夜",
+        "easyhud69": "香鱼",
+        "easyhud70": "超越",
+        "easyhud71": "蒸汽波",
+        "easyhud72": "迈阿密风云",
+        "easyhud135": "材质",
+        "easyhud136": "GitHub 黑暗",
+        "easyhud137": "海洋下一步",
+        "easyhud138": "明晚",
+        "easyhud139": "紫色色调",
+        "easyhud140": "地平线",
+        "easyhud141": "冰山",
+        "easyhud142": "曾伯恩",
+        "easyhud73": "红宝石",
+        "easyhud74": "祖母绿",
+        "easyhud75": "蓝宝石",
+        "easyhud76": "紫水晶",
+        "easyhud77": "黄金",
+        "easyhud78": "银牌",
+        "easyhud79": "铜",
+        "easyhud80": "玫瑰金",
+        "easyhud127": "玉",
+        "easyhud128": "绿松石",
+        "easyhud129": "珍珠",
+        "easyhud130": "玛瑙",
+        "easyhud131": "黄玉",
+        "easyhud132": "石榴石",
+        "easyhud133": "蛋白石",
+        "easyhud134": "黑曜石",
+        "easyhud81": "日落",
+        "easyhud82": "海洋",
+        "easyhud83": "森林",
+        "easyhud84": "熔岩",
+        "easyhud85": "北极",
+        "easyhud86": "樱花",
+        "easyhud87": "有毒",
+        "easyhud88": "皇家",
+        "easyhud89": "血月",
+        "easyhud90": "午夜",
+        "easyhud91": "万圣节",
+        "easyhud92": "假期",
+        "easyhud93": "薄荷",
+        "easyhud94": "桃子",
+        "easyhud95": "薰衣草",
+        "easyhud96": "霓虹绿",
+        "easyhud97": "樱桃",
+        "easyhud98": "深海",
+        "easyhud99": "电动",
+        "easyhud100": "黑客",
+        "easyhud101": "秋天",
+        "easyhud102": "春天",
+        "easyhud103": "夏季",
+        "easyhud104": "冬天",
+        "easyhud105": "极光",
+        "easyhud106": "风暴",
+        "easyhud107": "雨",
+        "easyhud108": "沙漠",
+        "easyhud109": "峡谷",
+        "easyhud110": "丛林",
+        "easyhud111": "热带",
+        "easyhud112": "珊瑚礁",
+        "easyhud113": "月光",
+        "easyhud114": "黎明",
+        "easyhud115": "暮光之城",
+        "easyhud116": "星光",
+        "easyhud117": "咖啡",
+        "easyhud118": "抹茶",
+        "easyhud119": "巧克力",
+        "easyhud120": "酒",
+        "easyhud121": "柠檬",
+        "easyhud122": "浆果",
+        "easyhud123": "葡萄",
+        "easyhud124": "蜂蜜",
+        "easyhud125": "泡泡糖",
+        "easyhud126": "棉花糖",
+        "easyhud26": "白色",
+        "easyhud27": "单色",
+        "easyhud28": "停电",
+        "easyhud29": "琥珀色",
+        "easyhud30": "矩阵",
+        "easyhud31": "冰"
+      },
+      "themegroups": {
+        "game": "游戏",
+        "custom": "定制",
+        "nightcity": "夜之城",
+        "edgerunners": "边缘跑者",
+        "schemes": "配色方案",
+        "gems": "宝石和金属",
+        "nature": "自然与心情",
+        "food": "食物和饮料",
+        "plain": "平原"
+      },
+      "archive": {
+        "label": "HUD 主题文件",
+        "tip": "安装 EasyHudThemes.archive 以获得 Easy 主题、自定义插槽、菜单背景和 RGB 淡入淡出。",
+        "missing": "未安装"
+      },
+      "slots": {
+        "label": "自定义插槽",
+        "tip": "你可以使用颜色滑块自行制作三个主题。",
+        "slot": {
+          "tip": "在此处选择颜色会将 HUD 切换到此插槽。"
+        },
+        "use": {
+          "tip": "将 HUD 和菜单切换到此插槽。"
+        },
+        "inuse": "使用中",
+        "main": {
+          "label": "主要颜色",
+          "tip": "大多数 HUD 和菜单。"
+        },
+        "second": {
+          "label": "第二种颜色",
+          "tip": "列表、值、小地图道路和亮点。"
+        },
+        "accent": {
+          "label": "强调色",
+          "tip": "金钱、悬停的行和小细节。"
+        },
+        "mixcolor": {
+          "label": "混合颜色",
+          "tip": "将任意颜色混入 HUD，菜单颜色保持不变。"
+        },
+        "mixamount": {
+          "label": "混合量",
+          "tip": "加入多少混合颜色。0% i 关闭。"
+        },
+        "colours": {
+          "red": "红色",
+          "orange": "橙色",
+          "amber": "琥珀色",
+          "gold": "黄金",
+          "yellow": "黄色",
+          "lime": "石灰",
+          "green": "绿色",
+          "emerald": "祖母绿",
+          "teal": "青色",
+          "cyan": "青色",
+          "sky": "天空",
+          "blue": "蓝色",
+          "indigo": "靛蓝",
+          "purple": "紫色",
+          "violet": "紫罗兰色",
+          "magenta": "洋红色",
+          "pink": "粉色",
+          "rose": "玫瑰",
+          "white": "白色",
+          "grey": "灰色"
+        },
+        "accents": {
+          "gold": "黄金",
+          "red": "红色",
+          "green": "绿色",
+          "white": "白色",
+          "likemain": "喜欢主要",
+          "likesecond": "喜欢第二"
+        },
+        "slot1": {
+          "label": "定制1",
+          "use": {
+            "label": "使用自定义1"
+          }
+        },
+        "slot2": {
+          "label": "定制2",
+          "use": {
+            "label": "使用自定义2"
+          }
+        },
+        "slot3": {
+          "label": "定制3",
+          "use": {
+            "label": "使用自定义 3"
+          }
+        }
+      },
+      "menubg": {
+        "label": "菜单背景",
+        "tip": "游戏菜单后面有什么。",
+        "tint": "主题色调",
+        "game": "游戏",
+        "black": "黑色",
+        "settheme": "按主题设置",
+        "picktheme": "选择一个主题"
+      },
+      "breaks": {
+        "move": "移动和调整大小",
+        "effects": "效果",
+        "reset": "重置",
+        "mix": "平视显示器混合"
+      },
+      "groups": {
+        "bars": {
+          "label": "酒吧",
+          "tip": "生命值、耐力、氧气、Boss 生命值和义体冷却时间。"
+        },
+        "map": {
+          "label": "地图和任务",
+          "tip": "小地图、通缉关卡、任务追踪器、载具召唤和快递计时器。"
+        },
+        "gear": {
+          "label": "齿轮",
+          "tip": "弹药、蹲伏指示器、热键、车速表、电话图标、通话和消息。"
+        },
+        "messages": {
+          "label": "留言",
+          "tip": "输入提示、警告、进度条、活动日志和警报。"
+        },
+        "changed": "已更改 {count} 项"
+      },
+      "pieces": {
+        "health": {
+          "label": "生命棒",
+          "hide": {
+            "label": "隐藏生命条"
+          }
+        },
+        "stamina": {
+          "label": "耐力条",
+          "hide": {
+            "label": "隐藏耐力条"
+          }
+        },
+        "oxygen": {
+          "label": "氧吧",
+          "hide": {
+            "label": "隐藏氧吧"
+          }
+        },
+        "boss": {
+          "label": "Boss 生命值栏",
+          "hide": {
+            "label": "隐藏 Boss 生命值栏"
+          }
+        },
+        "cooldown": {
+          "label": "义体冷却时间",
+          "hide": {
+            "label": "隐藏义体冷却时间"
+          }
+        },
+        "minimap": {
+          "label": "小地图",
+          "hide": {
+            "label": "隐藏小地图"
+          }
+        },
+        "wanted": {
+          "label": "通缉级别",
+          "hide": {
+            "label": "隐藏通缉级别"
+          }
+        },
+        "quest": {
+          "label": "任务追踪器",
+          "hide": {
+            "label": "隐藏任务追踪器"
+          }
+        },
+        "summon": {
+          "label": "载具召唤",
+          "hide": {
+            "label": "隐藏载具召唤"
+          }
+        },
+        "courier": {
+          "label": "快递定时器",
+          "hide": {
+            "label": "隐藏快递计时器"
+          }
+        },
+        "ammo": {
+          "label": "弹药和武器",
+          "hide": {
+            "label": "隐藏弹药和武器"
+          }
+        },
+        "crouch": {
+          "label": "蹲伏指示器",
+          "hide": {
+            "label": "隐藏蹲伏指示器"
+          }
+        },
+        "hotkeys": {
+          "label": "步行热键",
+          "hide": {
+            "label": "隐藏步行热键"
+          }
+        },
+        "consumables": {
+          "label": "载具热键",
+          "hide": {
+            "label": "隐藏载具热键"
+          }
+        },
+        "speedometer": {
+          "label": "载具车速表",
+          "hide": {
+            "label": "隐藏车速表"
+          }
+        },
+        "phoneicon": {
+          "label": "电话图标",
+          "hide": {
+            "label": "隐藏电话图标"
+          }
+        },
+        "phone": {
+          "label": "电话",
+          "hide": {
+            "label": "隐藏电话"
+          }
+        },
+        "phonemsg": {
+          "label": "电话留言",
+          "hide": {
+            "label": "隐藏电话留言"
+          }
+        },
+        "inputhints": {
+          "label": "输入提示",
+          "hide": {
+            "label": "隐藏输入提示"
+          }
+        },
+        "warning": {
+          "label": "警告信息",
+          "hide": {
+            "label": "隐藏警告消息"
+          }
+        },
+        "militech": {
+          "label": "军工警告",
+          "hide": {
+            "label": "隐藏军用科技警告"
+          }
+        },
+        "progress": {
+          "label": "进度条",
+          "hide": {
+            "label": "隐藏进度条"
+          }
+        },
+        "activity": {
+          "label": "活动日志",
+          "hide": {
+            "label": "隐藏活动日志"
+          }
+        },
+        "zone": {
+          "label": "区域警报",
+          "hide": {
+            "label": "隐藏区域警报"
+          }
+        },
+        "scan": {
+          "label": "载具扫描",
+          "hide": {
+            "label": "隐藏载具扫描"
+          }
+        }
+      },
+      "piece": {
+        "tip": "移动、调整大小、淡出或隐藏它。",
+        "hide": {
+          "tip": "隐藏 HUD 的这一部分。"
+        },
+        "x": {
+          "label": "左/右"
+        },
+        "y": {
+          "label": "上/下"
+        },
+        "size": {
+          "label": "尺寸"
+        },
+        "opacity": {
+          "label": "不透明度",
+          "tip": "越低越透明。"
+        },
+        "reset": {
+          "label": "重置",
+          "tip": "将其放回游戏所在的位置。"
+        },
+        "hidden": "隐藏",
+        "changed": "改变了"
+      },
+      "show": {
+        "label": "显示我正在编辑的内容",
+        "tip": "围绕你所在的部分绘制一个框架。"
+      },
+      "rgb": {
+        "label": "RGB 淡入淡出",
+        "tip": "让 HUD 循环渐变显示各种颜色。",
+        "off": "关闭",
+        "together": "平视显示器一起",
+        "wave": "HUD波",
+        "menus": "HUD 和菜单"
+      },
+      "rgbcycle": {
+        "label": "RGB 循环时间",
+        "tip": "走一遍所有颜色需要多长时间。",
+        "off": "淡入淡出已关闭"
+      },
+      "fx": {
+        "label": "平视显示器效果",
+        "tip": "让 HUD 脉冲、闪烁或产生故障效果。",
+        "none": "无",
+        "pulse": "脉冲",
+        "flicker": "霓虹灯闪烁",
+        "glitch": "故障"
+      },
+      "resetall": {
+        "label": "重置整个HUD",
+        "tip": "让整个 HUD 恢复正常。你的自定义插槽会保留。"
+      },
+      "mark": {
+        "usual": "游戏把它放在哪里",
+        "values": "X {x} Y {y} 尺寸 {size}% 不透明度 {opacity}%",
+        "hidden": "隐藏",
+        "offscreen": "现在不在屏幕上"
+      }
+    },
+    "overlays": {
+      "label": "叠加层",
+      "tip": "在屏幕上显示实时信息：FPS、速度、弹药、你的任务等等。",
+      "breaks": {
+        "shows": "它显示了什么",
+        "where": "它坐落在哪里",
+        "look": "看",
+        "when": "当它出现时",
+        "reset": "重置"
+      },
+      "rows": {
+        "ready": {
+          "label": "现成的",
+          "tip": "按一下即可将盒子填满。"
+        },
+        "place": {
+          "label": "职位",
+          "tip": "选择一个位置，或用光标拖动框将其放置在任意位置。"
+        },
+        "x": {
+          "label": "左/右",
+          "tip": "它位于屏幕上的位置，用于自定义。"
+        },
+        "y": {
+          "label": "上/下",
+          "tip": "它位于屏幕下方的位置，用于自定义。"
+        },
+        "customonly": "仅限定制",
+        "flow": {
+          "label": "线路",
+          "tip": "“堆叠”会把每行放在上一行下方，“并排”会把它们排成一行。"
+        },
+        "size": {
+          "label": "文字大小",
+          "tip": "文字有多大。"
+        },
+        "colour": {
+          "label": "文字颜色",
+          "tip": "菜单主题遵循菜单的颜色。"
+        },
+        "back": {
+          "label": "背景",
+          "tip": "0% i 只是文本。"
+        },
+        "names": {
+          "label": "显示名称",
+          "tip": "关闭仅显示值。"
+        },
+        "bar": {
+          "label": "强调线",
+          "tip": "盒子侧面有一条彩色线。"
+        },
+        "when": {
+          "label": "显示它",
+          "tip": "仅在这些时候显示该框。"
+        },
+        "hideinmenu": {
+          "label": "菜单打开时隐藏",
+          "tip": "当训练器菜单打开时隐藏它。"
+        }
+      },
+      "places": {
+        "topleft": "左上",
+        "topcenter": "顶部中心",
+        "topright": "右上",
+        "middleleft": "中左",
+        "center": "中心",
+        "middleright": "中右",
+        "bottomleft": "左下角",
+        "bottomcenter": "底部中心",
+        "bottomright": "右下角",
+        "custom": "定制"
+      },
+      "flows": {
+        "stacked": "堆叠式",
+        "sidebyside": "并排"
+      },
+      "whens": {
+        "always": "总是",
+        "onfoot": "步行",
+        "invehicle": "在车内",
+        "incombat": "战斗中",
+        "weaponout": "拿出武器"
+      },
+      "styles": {
+        "strips": "条带",
+        "onebox": "一盒",
+        "justtext": "只是文字"
+      },
+      "orders": {
+        "longest": "最长的第一个",
+        "atoz": "从头到尾",
+        "newest": "最新第一",
+        "menuorder": "菜单顺序"
+      },
+      "colours": {
+        "theme": "菜单主题",
+        "fade": "淡出",
+        "rainbow": "彩虹",
+        "red": "红色",
+        "orange": "橙色",
+        "amber": "琥珀色",
+        "gold": "黄金",
+        "yellow": "黄色",
+        "lime": "石灰",
+        "green": "绿色",
+        "emerald": "祖母绿",
+        "teal": "青色",
+        "cyan": "青色",
+        "sky": "天空",
+        "blue": "蓝色",
+        "indigo": "靛蓝",
+        "purple": "紫色",
+        "violet": "紫罗兰色",
+        "magenta": "洋红色",
+        "pink": "粉色",
+        "rose": "玫瑰",
+        "white": "白色",
+        "grey": "灰色"
+      },
+      "groups": {
+        "you": {
+          "label": "你",
+          "tip": "生命值、耐力、内存、负重和漩涡。"
+        },
+        "progress": {
+          "label": "进展",
+          "tip": "等级、技能、点数以及你拥有的东西。"
+        },
+        "build": {
+          "label": "构建",
+          "tip": "暴击、抵抗、速度和义体能力。"
+        },
+        "gadgets": {
+          "label": "小工具",
+          "tip": "治疗物品、手榴弹、操作系统和主动效果。"
+        },
+        "fighting": {
+          "label": "战斗",
+          "tip": "敌人、伤害、击倒和通缉级别。"
+        },
+        "weapon": {
+          "label": "武器",
+          "tip": "弹药、伤害、射速和射程。"
+        },
+        "moving": {
+          "label": "搬家",
+          "tip": "速度、动作和高度。"
+        },
+        "position": {
+          "label": "职位",
+          "tip": "坐标、指南针和相机。"
+        },
+        "vehicle": {
+          "label": "载具",
+          "tip": "装备、生命值、0 到 60 以及跳跃。"
+        },
+        "world": {
+          "label": "世界",
+          "tip": "地区、帮派、时间、雨水和音乐。"
+        },
+        "target": {
+          "label": "目标",
+          "tip": "你在看谁。"
+        },
+        "mission": {
+          "label": "使命",
+          "tip": "任务、目标、距离和计时器。"
+        },
+        "game": {
+          "label": "游戏",
+          "tip": "FPS、游戏时间和活动选项。"
+        }
+      },
+      "ready": {
+        "fps": {
+          "label": "性能",
+          "tip": "FPS、帧时间和最低 FPS。"
+        },
+        "drive": {
+          "label": "驾驶",
+          "tip": "速度、档位、转速、最高速度和载具生命值状况。"
+        },
+        "fight": {
+          "label": "战斗",
+          "tip": "生命值、内存、弹药、敌人和击倒。"
+        },
+        "roam": {
+          "label": "探索",
+          "tip": "区域、时间、指南针、高度和航点。"
+        },
+        "quest": {
+          "label": "使命",
+          "tip": "任务、目标和距离。"
+        },
+        "grind": {
+          "label": "进展",
+          "tip": "一级、下一级、点和漩涡。"
+        },
+        "coords": {
+          "label": "坐标",
+          "tip": "X、Y、Z、角度、俯仰和视野。"
+        },
+        "crit": {
+          "label": "暴击构建",
+          "tip": "暴击和爆头统数量据、每秒的命中率和伤害。"
+        },
+        "net": {
+          "label": "网络行者",
+          "tip": "RAM、再生、网络接入仓、快速破解伤害和暴击。"
+        },
+        "tank": {
+          "label": "坦克建造",
+          "tip": "生命值、再生、护甲、缓解和治疗物品。"
+        },
+        "stunt": {
+          "label": "载具特技",
+          "tip": "速度、0 到 60、空中时间、跳跃和翻转。"
+        },
+        "chase": {
+          "label": "警察追捕",
+          "tip": "星星，当它们丢弃时，警察、速度和轮胎。"
+        },
+        "own": {
+          "label": "收藏家",
+          "tip": "工作完成、载具、公寓、快速旅行和塔罗牌。"
+        },
+        "stream": {
+          "label": "流光",
+          "tip": "区域、时间、任务、音乐、等级和游戏时间。"
+        },
+        "none": {
+          "label": "清空盒子",
+          "tip": "从这个盒子里取出每一行。"
+        }
+      },
+      "lines": {
+        "health": {
+          "label": "生命值",
+          "short": "生命值"
+        },
+        "healthpct": {
+          "label": "生命值百分比",
+          "short": "生命值%"
+        },
+        "healthregen": {
+          "label": "生命恢复",
+          "short": "生命恢复"
+        },
+        "stamina": {
+          "label": "耐力",
+          "short": "耐力"
+        },
+        "ram": {
+          "label": "内存",
+          "short": "内存"
+        },
+        "ramregen": {
+          "label": "内存再生",
+          "short": "内存再生"
+        },
+        "oxygen": {
+          "label": "氧气",
+          "short": "氧气"
+        },
+        "armor": {
+          "label": "装甲",
+          "short": "装甲"
+        },
+        "carry": {
+          "label": "携带重量",
+          "short": "重量"
+        },
+        "carryleft": {
+          "label": "剩余携带空间",
+          "short": "剩余空间"
+        },
+        "money": {
+          "label": "欧元",
+          "short": "欧元"
+        },
+        "earned": {
+          "label": "欧元赢得",
+          "short": "赢得",
+          "tip": "自从你加载了这个存档。"
+        },
+        "level": {
+          "label": "级别",
+          "short": "级别",
+          "tip": "凭借你的街头信誉。"
+        },
+        "xp": {
+          "label": "升级所需 XP",
+          "short": "下一级别"
+        },
+        "cred": {
+          "label": "下一级街头声望所需 XP",
+          "short": "下一个信用"
+        },
+        "points": {
+          "label": "消费积分",
+          "short": "积分",
+          "tip": "专长、属性和遗物点数。"
+        },
+        "spent": {
+          "label": "花费的额外奖励积分",
+          "short": "已用"
+        },
+        "attributes": {
+          "label": "属性",
+          "short": "属性"
+        },
+        "skills": {
+          "label": "所有技能级别",
+          "short": "技能"
+        },
+        "headhunter": {
+          "label": "猎头技能",
+          "short": "猎头公司",
+          "tip": "你的等级和下一等级的 XP。"
+        },
+        "netrunner": {
+          "label": "网络行者技能",
+          "short": "网络行者"
+        },
+        "shinobi": {
+          "label": "忍者技能",
+          "short": "忍"
+        },
+        "solo": {
+          "label": "独奏技能",
+          "short": "独奏"
+        },
+        "engineer": {
+          "label": "工程师技能",
+          "short": "工程师"
+        },
+        "cars": {
+          "label": "拥有载具",
+          "short": "载具"
+        },
+        "homes": {
+          "label": "购买的公寓",
+          "short": "公寓",
+          "tip": "其中四种你可以在夜之城购买。"
+        },
+        "travelpoints": {
+          "label": "找到快速旅行点",
+          "short": "快速旅行",
+          "tip": "狗镇的不算在内。"
+        },
+        "tarot": {
+          "label": "找到塔罗牌",
+          "short": "塔罗牌"
+        },
+        "gigs": {
+          "label": "演出完成",
+          "short": "演出"
+        },
+        "sidejobs": {
+          "label": "副业完成",
+          "short": "副业"
+        },
+        "psychos": {
+          "label": "网络精神病完成",
+          "short": "赛博精神病人"
+        },
+        "critchance": {
+          "label": "暴击率",
+          "short": "暴击率",
+          "tip": "凭借你所持有的武器。"
+        },
+        "critdamage": {
+          "label": "暴击伤害",
+          "short": "暴击伤害",
+          "tip": "凭借你所持有的武器。"
+        },
+        "headshot": {
+          "label": "爆头伤害",
+          "short": "爆头",
+          "tip": "凭借你所持有的武器。"
+        },
+        "quickcrit": {
+          "label": "快速破解暴击率",
+          "short": "黑客暴击"
+        },
+        "quickdamage": {
+          "label": "快速破解伤害",
+          "short": "黑客破坏"
+        },
+        "mitchance": {
+          "label": "缓解机会",
+          "short": "缓解措施"
+        },
+        "mitstrength": {
+          "label": "缓解强度",
+          "short": "缓解"
+        },
+        "evasion": {
+          "label": "闪避",
+          "short": "闪避"
+        },
+        "resist": {
+          "label": "阻力",
+          "short": "抵抗",
+          "tip": "热、化学和电。"
+        },
+        "falldamage": {
+          "label": "减少坠落伤害",
+          "short": "坠落伤害"
+        },
+        "movespeed": {
+          "label": "移动速度",
+          "short": "移动速度",
+          "tip": "你现在移动的最高速度。"
+        },
+        "cyberware": {
+          "label": "义体能力",
+          "short": "义体"
+        },
+        "heals": {
+          "label": "治疗物品",
+          "short": "治愈",
+          "tip": "随着时间到下一篇。"
+        },
+        "grenades": {
+          "label": "手榴弹",
+          "short": "手榴弹",
+          "tip": "随着时间到下一篇。"
+        },
+        "launcher": {
+          "label": "射弹发射器",
+          "short": "启动器",
+          "tip": "到了下一次拍摄的时间。"
+        },
+        "os": {
+          "label": "操作系统",
+          "short": "操作系统"
+        },
+        "oscharge": {
+          "label": "操作系统费用",
+          "short": "操作系统费用",
+          "tip": "Sandevistan、Berserk 或超频。"
+        },
+        "effects": {
+          "label": "主动效果",
+          "short": "效果",
+          "tip": "食物、助推器和其他的，时间还剩多少。"
+        },
+        "combat": {
+          "label": "战斗",
+          "short": "战斗"
+        },
+        "enemies": {
+          "label": "敌人追随你",
+          "short": "敌人"
+        },
+        "nearest": {
+          "label": "最近的敌人",
+          "short": "最近的"
+        },
+        "lasthit": {
+          "label": "最后一击",
+          "short": "最后一击",
+          "tip": "击中人。载具不算。"
+        },
+        "besthit": {
+          "label": "最大热门",
+          "short": "最大热门",
+          "tip": "当这条线出现时，你会表现得最好。"
+        },
+        "livedps": {
+          "label": "每秒造成的伤害",
+          "short": "交易",
+          "tip": "你在上一场战斗中的真实伤害。"
+        },
+        "dealt": {
+          "label": "造成的伤害",
+          "short": "迪尔特",
+          "tip": "当这条线显示时进行数量。"
+        },
+        "hurt": {
+          "label": "最后一击",
+          "short": "拿了"
+        },
+        "downs": {
+          "label": "击倒",
+          "short": "击倒",
+          "tip": "自从你加载了这个存档。"
+        },
+        "downsall": {
+          "label": "本次保存中的击倒次数",
+          "short": "所有击倒"
+        },
+        "shots": {
+          "label": "本次保存中的射门次数",
+          "short": "开枪数"
+        },
+        "quickhacks": {
+          "label": "敌人在此保存中分散注意力",
+          "short": "心烦意乱",
+          "tip": "去检查你使用的设备的敌人。"
+        },
+        "wanted": {
+          "label": "通缉级别",
+          "short": "通缉"
+        },
+        "stars": {
+          "label": "明星降临",
+          "short": "星星丢弃"
+        },
+        "police": {
+          "label": "警察派人追捕你",
+          "short": "警察"
+        },
+        "weapon": {
+          "label": "武器",
+          "short": "武器"
+        },
+        "tier": {
+          "label": "武器等级",
+          "short": "等级"
+        },
+        "ammo": {
+          "label": "弹药",
+          "short": "弹药",
+          "tip": "在杂志上，然后保留。"
+        },
+        "mag": {
+          "label": "杂志尺寸",
+          "short": "杂志"
+        },
+        "dps": {
+          "label": "武器伤害输出",
+          "short": "输出功率"
+        },
+        "hitdmg": {
+          "label": "单次伤害",
+          "short": "每击中"
+        },
+        "firerate": {
+          "label": "攻击速度",
+          "short": "攻击速度"
+        },
+        "reload": {
+          "label": "装弹时间",
+          "short": "重新加载"
+        },
+        "range": {
+          "label": "有效范围",
+          "short": "范围"
+        },
+        "charge": {
+          "label": "武器冲锋",
+          "short": "枪冲锋"
+        },
+        "speed": {
+          "label": "速度",
+          "short": "速度",
+          "tip": "使用游戏设置中的单位。"
+        },
+        "topspeed": {
+          "label": "最高速度",
+          "short": "最高速度",
+          "tip": "此行显示时你的最快速度。"
+        },
+        "climb": {
+          "label": "垂直速度",
+          "short": "垂直",
+          "tip": "你上升或下降的速度有多快。"
+        },
+        "move": {
+          "label": "运动",
+          "short": "运动",
+          "tip": "冲刺、滑行、跌倒等。"
+        },
+        "travelled": {
+          "label": "行驶距离",
+          "short": "旅行过",
+          "tip": "当这条线显示时进行数量。"
+        },
+        "height": {
+          "label": "离地高度",
+          "short": "高度"
+        },
+        "coords": {
+          "label": "坐标",
+          "short": "职位",
+          "tip": "X、Y 和 Z。"
+        },
+        "posx": {
+          "label": "X",
+          "short": "X"
+        },
+        "posy": {
+          "label": "是",
+          "short": "是"
+        },
+        "posz": {
+          "label": "Z",
+          "short": "Z"
+        },
+        "heading": {
+          "label": "指南针",
+          "short": "朝向"
+        },
+        "angle": {
+          "label": "角度",
+          "short": "角度",
+          "tip": "你面对的方式，从-180到180。"
+        },
+        "pitch": {
+          "label": "相机间距",
+          "short": "间距",
+          "tip": "0以上就是向上看。"
+        },
+        "fov": {
+          "label": "视野",
+          "short": "视场角"
+        },
+        "vehicle": {
+          "label": "载具",
+          "short": "载具"
+        },
+        "carinfo": {
+          "label": "制造商、年份和功率",
+          "short": "型号"
+        },
+        "carhealth": {
+          "label": "载具生命值",
+          "short": "载具生命值"
+        },
+        "gear": {
+          "label": "齿轮",
+          "short": "齿轮"
+        },
+        "rpm": {
+          "label": "转速",
+          "short": "转速"
+        },
+        "tires": {
+          "label": "轮胎",
+          "short": "轮胎"
+        },
+        "riders": {
+          "label": "乘客",
+          "short": "乘客"
+        },
+        "launch": {
+          "label": "0 至 60 时间",
+          "short": "0 至 60",
+          "tip": "如果游戏使用公里/小时，则为 0 到 100。首先停止以开始新的运行。"
+        },
+        "airtime": {
+          "label": "播出时间",
+          "short": "播出时间",
+          "tip": "你的最后一跳，然后是你的最好成绩。"
+        },
+        "jump": {
+          "label": "跳跃距离",
+          "short": "跳跃",
+          "tip": "你的最后一跳，然后是你的最好成绩。"
+        },
+        "flips": {
+          "label": "翻转和滚动",
+          "short": "翻转",
+          "tip": "在你最后一次跳跃时。"
+        },
+        "race": {
+          "label": "比赛位置",
+          "short": "竞赛"
+        },
+        "autodrive": {
+          "label": "自动向左行驶",
+          "short": "自动驾驶"
+        },
+        "area": {
+          "label": "面积",
+          "short": "面积"
+        },
+        "gangs": {
+          "label": "当地帮派",
+          "short": "帮派"
+        },
+        "zone": {
+          "label": "专区",
+          "short": "专区",
+          "tip": "公共、受限或危险。"
+        },
+        "clock": {
+          "label": "比赛时间",
+          "short": "时间"
+        },
+        "rain": {
+          "label": "雨",
+          "short": "雨"
+        },
+        "music": {
+          "label": "音乐",
+          "short": "音乐",
+          "tip": "收音机正在播放什么。"
+        },
+        "timespeed": {
+          "label": "时间速度",
+          "short": "时间速度"
+        },
+        "people": {
+          "label": "附近的人",
+          "short": "人",
+          "tip": "30米以内。"
+        },
+        "target": {
+          "label": "看着",
+          "short": "看着"
+        },
+        "targethp": {
+          "label": "目标生命值",
+          "short": "他们的生命值"
+        },
+        "targetside": {
+          "label": "目标派系",
+          "short": "派系",
+          "tip": "他们对你的感觉如何。"
+        },
+        "targetrank": {
+          "label": "目标排名",
+          "short": "排名"
+        },
+        "quest": {
+          "label": "任务",
+          "short": "任务"
+        },
+        "questtype": {
+          "label": "任务类型",
+          "short": "类型"
+        },
+        "objective": {
+          "label": "目的",
+          "short": "目的"
+        },
+        "objdist": {
+          "label": "物镜距离",
+          "short": "距离"
+        },
+        "waypoint": {
+          "label": "航点距离",
+          "short": "航路点"
+        },
+        "timer": {
+          "label": "任务计时器",
+          "short": "定时器"
+        },
+        "fps": {
+          "label": "FPS",
+          "short": "FPS"
+        },
+        "avgfps": {
+          "label": "平均帧率",
+          "short": "平均帧率",
+          "tip": "显示该线时的平均值。"
+        },
+        "frametime": {
+          "label": "帧时间",
+          "short": "帧时间"
+        },
+        "lowfps": {
+          "label": "最低 FPS",
+          "short": "最低 FPS",
+          "tip": "该线显示时最低。"
+        },
+        "session": {
+          "label": "自加载以来的时间",
+          "short": "为之效力"
+        },
+        "playtime": {
+          "label": "游玩时间",
+          "short": "游玩时间"
+        },
+        "cansave": {
+          "label": "你能保存吗",
+          "short": "可以保存"
+        },
+        "options": {
+          "label": "活跃选项",
+          "short": "活跃",
+          "tip": "活动选项也有自己的框。"
+        }
+      },
+      "text": {
+        "none": "无",
+        "max": "最大",
+        "crit": "暴击",
+        "headshot": "爆头",
+        "nooverclock": "不超频",
+        "unknown": "未知",
+        "invehicle": "在车内",
+        "swimming": "游泳",
+        "diving": "潜水",
+        "walking": "步行",
+        "notyet": "还没有",
+        "onfoot": "步行",
+        "flat": "平",
+        "fine": "很好",
+        "off": "关闭",
+        "light": "光",
+        "heavy": "重型",
+        "nothing": "什么都没有",
+        "friendly": "友好的",
+        "hostile": "敌对的",
+        "neutral": "中立的",
+        "yes": "是的",
+        "no": "否",
+        "persecondpercent": "每秒 {value}%",
+        "persecond": "每秒 {value}",
+        "xp": "{value} XP",
+        "skillmax": "{level}，最大",
+        "skillleft": "{level}，还剩 {xp}",
+        "level": "{level}，街头声望 {cred}",
+        "perk": "{count} 个专长",
+        "attribute": "{count} 属性",
+        "relic": "{count} 个 Relic 点数",
+        "attributes": "肉体 {body}、反应 {reflexes}、技术 {tech}、智力 {int}、镇定 {cool}",
+        "skills": "猎头 {head}、网络黑客 {net}、忍者 {shin}、独狼 {solo}、工程师 {eng}",
+        "resist": "热 {heat}、化学 {chem}、冲击 {shock}",
+        "nextin": "{value}，{seconds} 秒后",
+        "active": "{value}，已启用",
+        "andmore": "{value}，另有 {count} 项",
+        "star": "{count} 星",
+        "stars": "{count} 星",
+        "searching": "{value}，正在搜索",
+        "iconic": "{value}，不朽",
+        "best": "{value}，最佳 {best}",
+        "flip": "{count} 次翻转",
+        "flips": "{count} 次翻转",
+        "roll": "{count} 次翻滚",
+        "rolls": "{count} 次翻滚",
+        "clock": "日 {day}、{time}",
+        "nosave": "不，{why}",
+        "launchmph": "0 至 60",
+        "launchkmh": "0 到 100",
+        "combatstates": "冷静|战斗|冷静|潜行",
+        "movestates": "-|站立|瞄准|蹲伏|冲刺|滑行|滑动|躲避|攀爬|跳跃|在梯子上|在梯子上|在梯子上|跳跃|坠落|空气推进器|悬停|超级英雄坠落|跳跃|二连跳|冲锋跳跃|悬停跳跃|空中闪避|着陆|硬着陆|硬着陆|硬着陆|超级英雄着陆|超级英雄着陆|被击倒|蹲伏冲刺|被击倒",
+        "compass": "北|东北|东|东南|南|西南|西|西北",
+        "zones": "公共|公共|安全|受限|危险",
+        "ranks": "Boss|精英|暴恐机动队|普通|军官|稀有|弱|弱",
+        "questtypes": "主业|副业|副业|零工|网络心理|赏金|载具|公寓|快递|副业",
+        "savelocks": "被阻止|战斗|场景|任务|被游戏阻止|出界|主菜单|加载中|忙碌|忙碌|场景|无保存槽位|无空间|移动平台|音乐场景|拍照模式|系统"
+      },
+      "preview": {
+        "hint": "选择它显示的内容",
+        "more": "更多",
+        "dontfit": "{count} 不适合"
+      },
+      "badge": {
+        "empty": "空",
+        "off": "关闭",
+        "shown": "开",
+        "line": "1 行",
+        "lines": "{count} 行",
+        "on": "{count} 项启用"
+      },
+      "notify": {
+        "empty": "覆盖 {n} 为空。",
+        "filled": "覆盖 {n}：{name}。",
+        "reset": "覆盖 {n} 复位。",
+        "activereset": "活动选项重置。"
+      },
+      "active": {
+        "label": "活跃选项",
+        "tip": "你拥有的每个教练选项的列表。",
+        "show": {
+          "label": "显示活动选项",
+          "tip": "在屏幕上显示列表。"
+        },
+        "which": {
+          "label": "哪些选项",
+          "tip": "选择它列出的菜单。"
+        },
+        "from": {
+          "self": {
+            "label": "自我",
+            "tip": "列出“自我”菜单中的选项。"
+          },
+          "modifiers": {
+            "label": "修饰符",
+            "tip": "列出“修改器”菜单中的选项。"
+          },
+          "vehicles": {
+            "label": "载具",
+            "tip": "列出“载具”菜单中的选项。"
+          },
+          "weapons": {
+            "label": "武器",
+            "tip": "列出武器菜单中的选项。"
+          },
+          "teleports": {
+            "label": "传送",
+            "tip": "列出传送菜单中的选项。"
+          },
+          "time": {
+            "label": "时间",
+            "tip": "列出“时间”和“天气”菜单中的选项。"
+          },
+          "misc": {
+            "label": "杂项",
+            "tip": "列出“杂项”菜单中的选项。"
+          }
+        },
+        "order": {
+          "label": "订单",
+          "tip": "列表如何排序。"
+        },
+        "most": {
+          "label": "大多数线路",
+          "tip": "其余的显示为一行“更多”。"
+        },
+        "values": {
+          "label": "显示值",
+          "tip": "将数字添加到“超级速度”等选项中。"
+        },
+        "title": {
+          "label": "显示朝向",
+          "tip": "将数量放在顶部的朝向。"
+        },
+        "style": {
+          "label": "风格",
+          "tip": "条带、所有内容后面的一个框或仅文本。"
+        },
+        "colour": {
+          "label": "文字颜色",
+          "tip": "菜单主题和淡入淡出遵循菜单的颜色。"
+        },
+        "notjusttext": "不只是文本",
+        "reset": {
+          "label": "重置活动选项",
+          "tip": "将此页面恢复为默认设置。"
+        },
+        "empty": "还没有什么活动",
+        "more": "另有 {count} 项"
+      },
+      "box1": {
+        "label": "覆盖1",
+        "tip": "选择此框显示的内容及其所在位置。",
+        "show": {
+          "label": "显示叠加层 1",
+          "tip": "一旦出现线条，就会在屏幕上显示此框。"
+        },
+        "reset": {
+          "label": "重置覆盖层 1",
+          "tip": "清空该框并恢复其设置。"
+        }
+      },
+      "box2": {
+        "label": "叠加2",
+        "tip": "选择此框显示的内容及其所在位置。",
+        "show": {
+          "label": "显示叠加 2",
+          "tip": "一旦出现线条，就会在屏幕上显示此框。"
+        },
+        "reset": {
+          "label": "重置覆盖2",
+          "tip": "清空该框并恢复其设置。"
+        }
+      },
+      "box3": {
+        "label": "叠加3",
+        "tip": "选择此框显示的内容及其所在位置。",
+        "show": {
+          "label": "显示叠加 3",
+          "tip": "一旦出现线条，就会在屏幕上显示此框。"
+        },
+        "reset": {
+          "label": "重置覆盖层 3",
+          "tip": "清空该框并恢复其设置。"
+        }
+      }
+    },
+    "vision": {
+      "label": "愿景",
+      "tip": "夜视、图像外观、屏幕滤镜和视野。",
+      "night": {
+        "label": "夜视仪",
+        "tip": "明亮的绿色图片适合黑暗的地方。"
+      },
+      "bright": {
+        "label": "更明亮的画面",
+        "tip": "将黑暗处提升约一半。"
+      },
+      "picture": "图片",
+      "look": {
+        "label": "颜色外观",
+        "tip": "改变游戏画面，不影响 HUD。"
+      },
+      "looks": {
+        "none": "无",
+        "faded": "褪色",
+        "highcontrast": "高对比度",
+        "cold": "寒冷",
+        "vivid": "生动",
+        "neon": "霓虹灯",
+        "acidgreen": "酸性绿",
+        "argame": "增强现实游戏",
+        "overclock": "超频"
+      },
+      "fun": {
+        "label": "趣味效果",
+        "tip": "只是看起来，V什么也没发生。"
+      },
+      "funs": {
+        "none": "无",
+        "sick": "生病了",
+        "berserk": "狂暴",
+        "glitch": "故障",
+        "camera": "相机"
+      },
+      "filters": "屏幕过滤器",
+      "tint": {
+        "label": "彩色滤光片",
+        "tip": "也覆盖了HUD。"
+      },
+      "tints": {
+        "off": "关闭",
+        "green": "绿色",
+        "amber": "琥珀色",
+        "red": "红色",
+        "blue": "蓝色",
+        "cyan": "青色",
+        "purple": "紫色",
+        "pink": "粉色",
+        "sepia": "棕褐色",
+        "white": "白色",
+        "black": "黑色",
+        "custom": "定制"
+      },
+      "tintcolor": {
+        "label": "滤镜颜色",
+        "tip": "自定义过滤器使用的颜色。"
+      },
+      "tintstrength": {
+        "label": "过滤强度",
+        "tip": "滤色镜的强度有多强。"
+      },
+      "scanlines": {
+        "label": "扫描线",
+        "tip": "屏幕上有细细的黑线。"
+      },
+      "vignette": {
+        "label": "小插图",
+        "tip": "使屏幕边缘变暗。"
+      },
+      "lens": {
+        "label": "镜头",
+        "tip": "也覆盖了HUD。"
+      },
+      "lenses": {
+        "none": "无",
+        "oldtv": "旧电视",
+        "kiroshi": "基罗什",
+        "binoculars": "双筒望远镜",
+        "cracked": "破裂",
+        "static": "静态",
+        "redglitch": "红色故障"
+      },
+      "lensstrength": {
+        "label": "镜片强度",
+        "tip": "镜头显示的强度有多大。"
+      },
+      "camera": "相机",
+      "fov": {
+        "label": "视野",
+        "tip": "超越了游戏本身的设置，仅限第一人称。"
+      },
+      "resets": "重置",
+      "reset": {
+        "label": "重置视力",
+        "tip": "把这里的一切都关掉。"
+      }
+    },
+    "flashlight": {
+      "label": "手电筒",
+      "tip": "一盏灯可以指向你所看的地方，具有外观、颜色和规则。",
+      "enabled": {
+        "label": "手电筒",
+        "tip": "一盏灯指向你所看的地方。"
+      },
+      "look": {
+        "label": "看",
+        "tip": "一次性设置亮度、范围、宽度和颜色。"
+      },
+      "looks": {
+        "myown": "我自己的",
+        "standard": "标准型",
+        "pockettorch": "袖珍手电筒",
+        "spotlight": "聚光灯",
+        "floodlight": "泛光灯",
+        "candle": "蜡烛",
+        "brokentorch": "破碎的火炬",
+        "nightvision": "夜视仪",
+        "police": "警察",
+        "party": "派对",
+        "glow": "在你周围发光"
+      },
+      "light": "光",
+      "brightness": {
+        "label": "亮度",
+        "tip": "光束有多亮。"
+      },
+      "range": {
+        "label": "范围",
+        "tip": "光束到达多远。"
+      },
+      "width": {
+        "label": "宽度",
+        "tip": "光束有多宽，以度为单位。"
+      },
+      "flicker": {
+        "label": "闪烁",
+        "tip": "光束闪烁了多少。"
+      },
+      "colours": "颜色",
+      "color": {
+        "label": "颜色",
+        "tip": "光束的颜色。"
+      },
+      "colors": {
+        "white": "白色",
+        "warmwhite": "暖白",
+        "coolwhite": "冷白",
+        "red": "红色",
+        "orange": "橙色",
+        "amber": "琥珀色",
+        "yellow": "黄色",
+        "green": "绿色",
+        "cyan": "青色",
+        "blue": "蓝色",
+        "purple": "紫色",
+        "pink": "粉色",
+        "fade": "RGB 淡入淡出",
+        "police": "警察闪光",
+        "custom": "定制"
+      },
+      "custom": {
+        "label": "定制颜色",
+        "tip": "更改它会将颜色切换为自定义。"
+      },
+      "cycle": {
+        "label": "RGB 循环时间",
+        "tip": "走一遍所有颜色需要多长时间。"
+      },
+      "shines": "当它闪耀时",
+      "aim": {
+        "label": "瞄准时",
+        "tip": "只有然后保持黑暗，直到你瞄准。"
+      },
+      "aims": {
+        "stayson": "保持开启状态",
+        "onlythen": "只有那时",
+        "turnsoff": "关闭"
+      },
+      "night": {
+        "label": "仅在晚上",
+        "tip": "19:00 至 06:00。"
+      },
+      "scan": {
+        "label": "扫描时关闭",
+        "tip": "扫描仪启动时光束变暗。"
+      },
+      "more": "更多",
+      "sound": {
+        "label": "点击声音",
+        "tip": "当你打开或关闭手电筒时播放。"
+      },
+      "reset": {
+        "label": "重置手电筒",
+        "tip": "将此页面上的所有内容放回原处，除了Switch本身。"
+      }
+    },
+    "firstequip": {
+      "label": "第一装备",
+      "tip": "当你绘制武器时，再次播放武器的首次装备动画。",
+      "enabled": {
+        "label": "第一装备",
+        "tip": "拔出武器后，在战斗之外再次播放其第一件装备的动画。"
+      },
+      "chance": {
+        "label": "机会",
+        "tip": "抽牌的频率是多少。"
+      },
+      "cooldown": {
+        "label": "冷却时间",
+        "tip": "一个人玩完后，另一个人可以先玩几秒钟。"
+      },
+      "same": {
+        "label": "相同武器",
+        "tip": "仅新武器会跳过最后使用的武器。"
+      },
+      "sames": {
+        "every": "每次抽奖",
+        "new": "仅限新武器"
+      },
+      "types": "武器类型",
+      "handguns": {
+        "label": "手枪",
+        "tip": "手枪和左轮手枪。"
+      },
+      "smgs": {
+        "label": "冲锋枪",
+        "tip": "冲锋枪。"
+      },
+      "rifles": {
+        "label": "步枪",
+        "tip": "突击步枪和机枪。"
+      },
+      "shotguns": {
+        "label": "霰弹枪",
+        "tip": "霰弹枪，还有双管。"
+      },
+      "snipers": {
+        "label": "狙击步枪",
+        "tip": "精密步枪和狙击步枪。"
+      },
+      "blades": {
+        "label": "刀片",
+        "tip": "武士刀、剑、小刀、砍刀、斧头和链锯剑。"
+      },
+      "blunt": {
+        "label": "钝器",
+        "tip": "锤子、球棒和球棒。"
+      },
+      "other": {
+        "label": "其他一切",
+        "tip": "拳头、网络武器以及上面未列出的任何东西。"
+      },
+      "more": "更多",
+      "clear": {
+        "label": "清除冷却时间",
+        "tip": "让下一次抽奖立即进行。"
+      },
+      "reset": {
+        "label": "重置为默认值",
+        "tip": "将所有第一装备选项放回并关闭。"
+      }
+    },
+    "title": "杂项"
+  },
+  "debug": {
+    "title": "调试",
+    "itemlog": {
+      "label": "物品日志",
+      "tip": "将你获得或失去的每件物品写入日志，并在 EasyTrainer.log 中提供完整详细信息。"
+    },
+    "write": "写入日志",
+    "fix": "修复",
+    "reports": {
+      "all": {
+        "label": "完整报告",
+        "tip": "将下面的每个报告写入 EasyTrainer.log 和 CET 控制台。",
+        "what": "完整报告"
+      },
+      "now": {
+        "label": "这一刻",
+        "tip": "写下你在哪里、正在做什么以及打开了哪些选项。",
+        "what": "这一刻"
+      },
+      "options": {
+        "label": "选项和热键",
+        "tip": "写入你更改的每个选项和你设置的每个热键。",
+        "what": "选项和热键"
+      },
+      "gear": {
+        "label": "你的装备",
+        "tip": "写入你所装备的武器、衣服和义体。",
+        "what": "你的装备"
+      },
+      "vehicle": {
+        "label": "载具",
+        "tip": "记录你所在载具的状态以及任何阻碍载具的东西。",
+        "what": "载具"
+      },
+      "target": {
+        "label": "你在看什么",
+        "tip": "写眼前的人或事。",
+        "what": "你在看什么"
+      },
+      "effects": {
+        "label": "对你的影响",
+        "tip": "写下对你的每一个状态影响以及它还剩下多长时间。",
+        "what": "对你的影响"
+      }
+    },
+    "autounblock": {
+      "label": "自动解锁驾驶",
+      "tip": "当驾驶受阻时为你恢复油门。它可以撤销任务想要的障碍。"
+    },
+    "unblock": {
+      "label": "立即解锁驾驶",
+      "tip": "当你被困在无法行驶的载具中时，请按住。它可以撤销任务想要的障碍。"
+    }
+  }
 }

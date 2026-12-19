@@ -12,7 +12,7 @@ python -X utf8 Localization/Tests/validate_font.py
 python -X utf8 Localization/Tests/validate_repository.py
 ```
 
-`validate_localization.py`：使用 LuaJIT 2.1 编译所有 Lua 文件，并模拟语言切换、动态通知、UTF-8 文本处理和界面组件，检查当前上游语言键、占位符和模块路径；包括 `de52e80` 新增的“读档后保持”、会话日志、配置回退日志和游戏事实恢复日志的中英切换。
+`validate_localization.py`：使用 LuaJIT 2.1 编译所有 Lua 文件，并模拟语言切换、动态通知、UTF-8 文本处理和界面组件，检查当前上游语言键、占位符和模块路径；包括 `8d744b8` 新增的“读档后保持”、会话日志、配置回退日志和游戏事实恢复日志的中英切换。
 
 `validate_ui.py` 使用实际绘制、富文本、输入、搜索、绑定、通知和信息面板模块，检查中文长段落、文字缩放、输入字数、粘贴、原始自定义文本及语言切换后的缓存。固定游戏时间、列表、坐标、预设和搜索内容，检查时钟、物品与武器品质筛选和标题、武器槽位、调校摘要、载具筛选、传送详情与距离、物件搜索的中英切换；实际执行 `init.lua` 验证首次安装语言、已有语言选择、英语回退及初始化顺序。
 
@@ -24,6 +24,6 @@ python -X utf8 Localization/Tests/validate_repository.py
 
 这些检查不代替游戏内实测。
 
-`validate_repository.py` 检查 JSON 重复键、残留合并标记、文本编码，以及固定提交 `de52e80` 的英文语言、传送地点、地图标记、游戏事实、物件目录和图片等上游资源的完整性；文本文件允许正常的 LF/CRLF 转换。
+`validate_repository.py` 检查 JSON 重复键、残留合并标记、文本编码，以及固定提交 `8d744b8` 的英文语言、传送地点、地图标记、游戏事实、物件目录和图片等上游资源的完整性；文本文件允许正常的 LF/CRLF 转换。
 
 固定上游 `lang/en.json` 中 `weapons.special` 同时用于字符串标题与对象，存在一处重复键。完整文件 SHA-256 必须与基线一致，校验才接受这一个已记录的源文件重复键；新增重复键会失败，中文文件不允许重复键。显示层将分隔标题改为明确的 `Special Weapons` 后备文本，并验证中英切换。

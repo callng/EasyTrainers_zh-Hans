@@ -16,6 +16,7 @@ local Widget = require("Widgets/Core/Widget")
 local Toggle = require("Widgets/Toggle/Toggle")
 local ToggleStyle = require("Widgets/Toggle/ToggleStyle")
 local SliderStyle = require("Widgets/Slider/SliderStyle")
+local Math = require("Utils/Math")
 
 local Slider = {}
 
@@ -26,17 +27,13 @@ local s_DragId = nil
 local s_FilterInt = false
 local s_FilterNegative = false
 
-local function Round(value)
-    return math.floor(value + 0.5)
-end
-
 local function FormatValue(value, range)
-    if range.IsInt then return Language.Format(range.Format, Round(value)) end
+    if range.IsInt then return Language.Format(range.Format, Math.Round(value)) end
     return Language.Format(range.Format, value)
 end
 
 local function PlainValue(value, range)
-    if range.IsInt then return Language.Format("%d", Round(value)) end
+    if range.IsInt then return Language.Format("%d", Math.Round(value)) end
     return Language.Format("%g", value)
 end
 
@@ -44,11 +41,11 @@ local function Snap(value, range)
     value = Animation.Clamp(value, range.Min, range.Max)
 
     if range.Step > 0 then
-        value = range.Min + (Round((value - range.Min) / range.Step) * range.Step)
+        value = range.Min + (Math.Round((value - range.Min) / range.Step) * range.Step)
     end
 
     value = Animation.Clamp(value, range.Min, range.Max)
-    if range.IsInt then return Round(value) end
+    if range.IsInt then return Math.Round(value) end
     return value
 end
 
@@ -90,14 +87,14 @@ local function UpdateEdit(value, range)
     if text == "" or parsed == nil then return false, value end
 
     local snapped = Animation.Clamp(parsed, range.Min, range.Max)
-    if range.IsInt then snapped = Round(snapped) end
+    if range.IsInt then snapped = Math.Round(snapped) end
     if snapped == value then return false, value end
 
     return true, snapped
 end
 
 local function ArrowHint()
-    return Icons.Get("ArrowLeft") .. " " .. Icons.Get("ArrowRight")
+    return "Left/Right"
 end
 
 local function AdjustHint()
@@ -454,7 +451,7 @@ end
 
 function Slider.Int(label, ref, min, max, step, format, enabled)
     local changed, value = SliderCore(label, ref.Value, IntRange(min, max, step, format), enabled, nil, false)
-    ref.Value = Round(value)
+    ref.Value = Math.Round(value)
     return changed
 end
 
@@ -466,7 +463,7 @@ end
 
 function Slider.NumberActionInt(label, ref, min, max, step, format, icon)
     local _, value, fired = SliderCore(label, ref.Value, IntRange(min, max, step, format), nil, icon or Icons.Get("Play"), true)
-    ref.Value = Round(value)
+    ref.Value = Math.Round(value)
     return fired
 end
 

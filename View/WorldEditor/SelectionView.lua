@@ -2,6 +2,8 @@ local Language = require("Core/Language")
 local State = require("Core/State")
 local Submenu = require("Navigation/Submenu")
 local Widgets = require("Widgets/Widgets")
+local Rows = require("View/Rows")
+local Text = require("Utils/Text")
 local WorldEditor = require("Features/WorldEditor/WorldEditor")
 local Selection = require("Features/WorldEditor/Selection")
 local Clipboard = require("Features/WorldEditor/Clipboard")
@@ -36,16 +38,15 @@ local function UniqueLabels()
     end
 end
 
+
 local function SelectedRows(selected)
     if #selected == 0 then
-        Widgets.ValueRow(L("worldeditor.selection.empty.label"), "")
-        Widgets.Tip(L("worldeditor.selection.empty.tip"))
+        Rows.Empty("worldeditor.selection.empty")
         return
     end
 
-    local controller = State.Device.Device == State.Devices.Controller
-    local rowTip = L(controller and "worldeditor.selection.row.controller" or "worldeditor.selection.row.keyboard")
-    local label = UniqueLabels()
+    local rowTip = L(State.IsController() and "worldeditor.selection.row.controller" or "worldeditor.selection.row.keyboard")
+    local label = Text.UniqueLabels()
     for _, entry in ipairs(selected) do
         Widgets.ValueRow(label(entry.Name), "")
         Widgets.Tip(rowTip)
@@ -59,15 +60,15 @@ end
 local function View()
     WorldEditor.Watch()
 
-    Button("worldeditor.selection.attach", AttachSelection)
-    Button("worldeditor.selection.detach", WorldEditor.DetachSelection)
-    Button("worldeditor.selection.copy", Clipboard.Copy)
-    Button("worldeditor.selection.cut", Clipboard.Cut)
-    if Widgets.ValueRow(L("worldeditor.selection.paste.label"), PasteText(), true) then WorldEditor.Run(Clipboard.Paste) end
+    Rows.Button("worldeditor.selection.attach", AttachSelection, nil, WorldEditor.Run)
+    Rows.Button("worldeditor.selection.detach", WorldEditor.DetachSelection, nil, WorldEditor.Run)
+    Rows.Button("worldeditor.selection.copy", Clipboard.Copy, nil, WorldEditor.Run)
+    Rows.Button("worldeditor.selection.cut", Clipboard.Cut, nil, WorldEditor.Run)
+    if Widgets.ValueRow(L("worldeditor.selection.paste.label"), Text.Count(Clipboard.Count()), true) then WorldEditor.Run(Clipboard.Paste) end
     Widgets.Tip(L("worldeditor.selection.paste.tip"))
-    Button("worldeditor.selection.delete", Clipboard.DeleteSelection)
-    Button("worldeditor.selection.addtoscene", Editing.AddSelectionToScene)
-    Button("worldeditor.selection.clear", Selection.Clear)
+    Rows.Button("worldeditor.selection.delete", Clipboard.DeleteSelection, nil, WorldEditor.Run)
+    Rows.Button("worldeditor.selection.addtoscene", Editing.AddSelectionToScene, nil, WorldEditor.Run)
+    Rows.Button("worldeditor.selection.clear", Selection.Clear, nil, WorldEditor.Run)
 
     local selected = Selection.GetAll()
     Widgets.Break(tip("worldeditor.selection.selected", { count = #selected }))

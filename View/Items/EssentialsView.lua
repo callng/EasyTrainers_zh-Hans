@@ -2,6 +2,7 @@ local Language = require("Core/Language")
 local Ref = require("Core/Ref")
 local Submenu = require("Navigation/Submenu")
 local Widgets = require("Widgets/Widgets")
+local Rows = require("View/Rows")
 local Items = require("Features/Items/Items")
 local ItemBrowserView = require("View/Items/ItemBrowserView")
 local ItemInfo = require("View/Items/ItemInfo")
@@ -11,6 +12,8 @@ local EssentialsView = {}
 local Actions = Items.Actions
 
 local MIN_QUANTITY = 1
+
+local Row = Rows.Prefix("items.essentials.")
 
 local s_BulkRef = Ref.Field(Actions, "BulkQuantity")
 local s_Values = {}
@@ -86,8 +89,7 @@ function EssentialsView.Kit(entry, amount)
 end
 
 local function BulkView()
-    Widgets.SliderInt(L("items.essentials.kits.quantity.label"), s_BulkRef, MIN_QUANTITY, Actions.MAX_QUANTITY, 1)
-    Widgets.Tip(L("items.essentials.kits.quantity.tip"))
+    Rows.SliderInt("items.essentials.kits.quantity", s_BulkRef, MIN_QUANTITY, Actions.MAX_QUANTITY, 1)
 
     Widgets.Break(L("items.essentials.kits.label"))
     local amount = Actions.BulkQuantity
@@ -97,7 +99,7 @@ end
 local function RecipesView()
     for _, entry in ipairs(RECIPE_ACTIONS) do
         local key = "items.recipes." .. entry.Key
-        if Widgets.Button(L(key .. ".label")) then
+        if Widgets.HoldButton(L(key .. ".label")) then
             Items.Run(function() Actions.Recipes(entry.Action) end)
         end
         Widgets.Tip(L(key .. ".tip"))
@@ -110,17 +112,12 @@ local ConsumablesMenu = Submenu.Create(CONSUMABLES.Title, function() DrawItemLis
 local BuffsMenu = Submenu.Create(BUFFS.Title, function() DrawItemList(BUFFS) end)
 local RecipesMenu = Submenu.Create("items.essentials.recipes.label", RecipesView)
 
-local function Link(key, menu)
-    Widgets.SubmenuButton(L("items.essentials." .. key .. ".label"), menu)
-    Widgets.Tip(L("items.essentials." .. key .. ".tip"))
-end
-
 local function View()
-    Link("kits", BulkMenu)
-    Link("crafting", CraftingMenu)
-    Link("consumables", ConsumablesMenu)
-    Link("buffs", BuffsMenu)
-    Link("recipes", RecipesMenu)
+    Row.Link("kits", BulkMenu)
+    Row.Link("crafting", CraftingMenu)
+    Row.Link("consumables", ConsumablesMenu)
+    Row.Link("buffs", BuffsMenu)
+    Row.Link("recipes", RecipesMenu)
 end
 
 EssentialsView.Menu = Submenu.Create("items.essentials.label", View)

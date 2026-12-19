@@ -116,7 +116,7 @@ for source, value, _ in unit_cases:
     assert lang.Format(source, value) == source % value
 lang.Load("zh-cn")
 print("Current upstream language keys:", len(english), "all present with matching placeholders.")
-print("Version 2.4.1 dynamic notifications, map scale and English round-trip: pass.")
+print("Version 2.5.0 dynamic notifications, map scale and English round-trip: pass.")
 
 # Check complete literal lookups and constant-prefix lookups in production code.
 # Concatenated variable keys are covered by the feature-specific runtime tests.
@@ -135,7 +135,7 @@ assert lang.Get("Special Weapons") == "Special Weapons"
 lang.Load("zh-cn")
 print("Literal display lookups and special-weapons heading: Chinese/English pass.")
 
-# Upstream de52e80 adds a keep-after-load toggle and diagnostic messages.
+# The synchronized upstream branch adds a keep-after-load toggle and diagnostic messages.
 upstream_cases = {
     "Session ended (player detached)": "游戏会话：已结束（玩家实体已分离）",
     "Session ended (loading a save)": "游戏会话：已结束（正在读取存档）",
@@ -151,4 +151,4 @@ for code in ("zh-cn", "en", "zh-cn"):
     for key in ("facts.keep.label", "facts.keep.tip"):
         expected = english[key] if code == "en" else chinese[key]
         assert lang.Get(key) == expected, key
-print("Upstream de52e80 keep-after-load labels, session/config/fact logs and English round-trip: pass.")
+print("Upstream keep-after-load labels, session/config/fact logs and English round-trip: pass.")
