@@ -1,7 +1,7 @@
 local FooterStyle = {}
 
 function FooterStyle.Initialize()
-    FooterStyle.Version = "v2.4.1"
+    FooterStyle.Version = "v2.5.0"
     FooterStyle.ShowDevice = true
     FooterStyle.ShowVersion = true
     FooterStyle.ShowArrows = true

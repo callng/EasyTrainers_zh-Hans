@@ -115,6 +115,7 @@ def boot(saved, native=True):
     entry = lua.execute((ROOT / "init.lua").read_text(encoding="utf-8"))
     lua.globals().events["onInit"]()
     assert entry.Version == "2.5.0"
+    assert load("Panels/Footer/FooterStyle").Version == "v" + entry.Version
     assert load("Navigation/Submenu").Current().Title == "mainmenu.title"
     assert lua.globals().package is None
     assert lua.globals().Language is None
@@ -176,6 +177,14 @@ for saved, expected in cases:
     events["onDraw"]()
     assert len(lua.globals().logs) == startup_log_count
 
+    submenu = load("Navigation/Submenu")
+    submenu.Open(load("View/Settings/AboutView").Menu)
+    events["onDraw"]()
+    lua.execute("rendered={}")
+    events["onDraw"]()
+    assert list(lua.globals().rendered.values()).count("v2.5.0") == 2
+    assert len(lua.globals().logs) == startup_log_count
+
     for code in ("zh-cn", "en", "zh-cn"):
         assert language.Load(code)
         source = "EasyInputHandler couldn't be created: missing DLL"
@@ -210,4 +219,4 @@ assert not state.Menu.Open
 
 print("CET private module cache (package=nil, Language=nil): real startup, Render, ControlsHud and BindPopup pass.")
 print("Menu/HUD drawing, F3 popup/cancel, F4 press/hold/release, controller toggle,")
-print("language fallback, translated logs, CET-overlay fallback and shutdown pass.")
+print("footer/About version, language fallback, translated logs, CET-overlay fallback and shutdown pass.")
